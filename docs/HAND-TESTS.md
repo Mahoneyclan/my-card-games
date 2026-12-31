@@ -16,7 +16,7 @@ On your own iPhone, with the build installed from Xcode. Tick each one.
 12. **Casino:** tap a card in your hand. The best cards it can take get a yellow edge. Tap **Take**, and try a build.
 13. Finish a whole game of **Euchre** (first to 5). Your record shows under the result, on its tile and on the **Scores** page. Close the app and open it again: the numbers should be the same.
 14. Halfway through a hand, close the app completely and open it again. The same hand should be there.
-15. Turn the phone sideways in two games. Your cards should be beside the table, without scrolling to reach them.
+15. Turn the phone sideways in every game, including while bidding. Your whole hand and the buttons should fit beside the table without scrolling.
 16. Settings → Accessibility → Display & Text Size → Larger Text: set it to the largest. No names or scores should be cut short.
 17. Settings → Accessibility → VoiceOver: play one trick of Hearts by listening. It should say whose turn it is and what each player played.
 18. Settings → Display & Brightness → Dark: open the first screen, a Rules page and a hand's results.

@@ -11,6 +11,7 @@ struct VersionButtons<Version: Hashable>: View {
     let hint: String
     let choose: (Version) -> Void
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.isSideBySide) private var isSideBySide
 
     var body: some View {
         let buttons = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
@@ -23,9 +24,9 @@ struct VersionButtons<Version: Hashable>: View {
                 }
             }
             .frame(maxWidth: 340)
-            Text(note)
-                .font(.caption)
-                .multilineTextAlignment(.center)
+            if !isSideBySide { // No height to spare for it on a sideways phone.
+                Text(note).font(.caption).multilineTextAlignment(.center)
+            }
         }
     }
 }

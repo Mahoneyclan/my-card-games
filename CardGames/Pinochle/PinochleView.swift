@@ -25,15 +25,17 @@ struct PinochleView: View {
             if model.isYourTurn, game.phase == .melding { choices(game) }
             HandView(cards: game.hands[PinochleModel.person], playable: model.playableCards, tap: model.play)
             if !game.isPlayOut {
-                ShownCards(title: "Your melded cards", cards: game.shownCards(of: 0))
-                ShownCards(title: "Ann's melded cards", cards: game.shownCards(of: 1))
+                SideBySideStack {
+                    ShownCards(title: "Your melded cards", cards: game.shownCards(of: 0))
+                    ShownCards(title: "Ann's melded cards", cards: game.shownCards(of: 1))
+                }
             }
         }
     }
 
     /// One button for each thing that can be claimed, then Draw.
     private func choices(_ game: PinochleGame) -> some View {
-        VStack(spacing: 8) {
+        MeldChoices {
             if game.nineToShow != nil {
                 Button("Show the 9 of trumps: \(PinochleGame.ninePoints)", action: model.showNine)
             }
@@ -114,6 +116,20 @@ private struct PinochleTable: View {
                     Text(TwoPlayers.names[seat]).font(.caption)
                 }
             }
+        }
+    }
+}
+
+/// The claim buttons: a column, or two across on a sideways phone.
+private struct MeldChoices<Content: View>: View {
+    @ViewBuilder let content: Content
+    @Environment(\.isSideBySide) private var isSideBySide
+
+    var body: some View {
+        if isSideBySide {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), spacing: 8) { content }
+        } else {
+            VStack(spacing: 8) { content }
         }
     }
 }

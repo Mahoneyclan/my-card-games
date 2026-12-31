@@ -121,7 +121,7 @@ private struct TrumpChoicePanel: View {
     @Bindable var model: EuchreModel
 
     var body: some View {
-        VStack(spacing: 12) {
+        SideBySideStack(spacing: 12) {
             VStack(spacing: 6) {
                 Text(game.phase == .accepting ? "Turned up, for \(dealerText)" : "Turned down").font(.caption)
                 Group {
@@ -129,7 +129,7 @@ private struct TrumpChoicePanel: View {
                 }
                 .frame(width: 60)
             }
-            Group {
+            VStack(spacing: 12) {
                 Toggle("Play alone", isOn: $model.isAlone)
                     .fixedSize()
                     .frame(minHeight: 44)

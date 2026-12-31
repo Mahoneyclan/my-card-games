@@ -9,7 +9,8 @@ struct OhHellView: View {
 
     var body: some View {
         GameScreen(title: Self.title, rules: OhHellGame.rules, session: model.session) { game, notice in
-            CardTable(status: status(game), seats: seats(game), isPlaying: !isHandOver(game), notice: notice) {
+            CardTable(status: status(game), seats: seats(game), isPlaying: !isHandOver(game), notice: notice,
+                      heading: isHandOver(game) ? nil : heading(game)) {
                 bottom(game)
             }
         }
@@ -23,12 +24,11 @@ struct OhHellView: View {
         switch game.phase {
         case .bidding:
             // A new game must not start with a number chosen in the old one.
-            TrickBidPanel(legalBids: game.legalBids, bid: model.bid) { trumpLine(game) }
+            TrickBidPanel(legalBids: game.legalBids, bid: model.bid)
                 .id(model.session.newGames)
                 .disabled(!model.isYourTurn)
             HandView(cards: hand, playable: Set(hand), tap: model.play)
         case .playing, .trickComplete:
-            trumpLine(game)
             HandView(cards: hand, playable: model.playableCards, tap: model.play)
         case .handOver, .gameOver:
             ResultPanel(title: game.phase == .gameOver ? Seats.winnerText(game.winners) : "Hand \(game.handNumber) of \(OhHellGame.handCount) finished",
@@ -38,18 +38,9 @@ struct OhHellView: View {
     }
 
     /// The turned-up card, what it means and how far through the game this is.
-    private func trumpLine(_ game: OhHellGame) -> some View {
-        HStack(spacing: 12) {
-            if let upcard = game.upcard {
-                CardView(card: upcard).frame(width: 46)
-                    .accessibilityLabel("Turned up: \(upcard.name)")
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(game.trumps.map { "Trumps are \($0.name)" } ?? "No trumps this hand").bold()
-                Text("Hand \(game.handNumber) of \(OhHellGame.handCount)")
-            }
-            .font(.subheadline)
-        }
+    private func heading(_ game: OhHellGame) -> HandHeading {
+        HandHeading(card: game.upcard, title: game.trumps.map { "Trumps are \($0.name)" } ?? "No trumps this hand",
+                    lines: ["Hand \(game.handNumber) of \(OhHellGame.handCount)"])
     }
 
     private func status(_ game: OhHellGame) -> String {
@@ -91,30 +82,23 @@ struct OhHellView: View {
 }
 
 /// A button for each number of tricks, then Bid to confirm.
-private struct TrickBidPanel<Heading: View>: View {
+private struct TrickBidPanel: View {
     let legalBids: ClosedRange<Int>
     let bid: (Int) -> Void
-    @ViewBuilder let heading: Heading
     @State private var chosen: Int?
-    @Environment(\.verticalSizeClass) private var height
-    @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.isSideBySide) private var isSideBySide
 
     var body: some View {
-        VStack(spacing: 10) {
-            // On a sideways phone Bid goes beside the heading, so all of a big hand can be seen.
-            if height == .compact && !textSize.isAccessibilitySize {
-                HStack(spacing: 24) { heading; bidButton }
-                numbers
-            } else {
-                heading
-                numbers
-                bidButton
-            }
+        // On a sideways phone Bid goes beside the numbers, so all of a big hand can be seen.
+        let layout = isSideBySide ? AnyLayout(HStackLayout(spacing: 8)) : AnyLayout(VStackLayout(spacing: 10))
+        layout {
+            numbers
+            bidButton
         }
     }
 
     private var numbers: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 8)], spacing: 8) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: isSideBySide ? 36 : 44), spacing: isSideBySide ? 6 : 8)], spacing: 8) {
             ForEach(legalBids, id: \.self) { number in
                 Button("\(number)") { chosen = number }
                     .buttonStyle(ChoiceStyle(isChosen: chosen == number))

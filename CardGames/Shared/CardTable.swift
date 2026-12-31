@@ -55,6 +55,8 @@ struct CardTable<Centre: View, Bottom: View>: View {
     @Binding var notice: Notice?
     /// What's in the middle of the table. Nil in trick-taking games, which put the played cards there.
     let centre: Centre?
+    /// The turned-up card and what's being played, in games that have one.
+    var heading: HandHeading?
     @ViewBuilder let bottom: Bottom
 
     @Environment(\.verticalSizeClass) private var height
@@ -65,17 +67,31 @@ struct CardTable<Centre: View, Bottom: View>: View {
     /// A sideways phone is too short for a square: the table goes beside your hand, with the players in one row.
     private var isSideBySide: Bool { height == .compact && !isLargeText }
 
+    private var spacing: CGFloat { isSideBySide ? 8 : 16 }
+    /// Four players and their cards need less width than two players with piles between them.
+    private var tableWidth: CGFloat { centre == nil ? 285 : 320 }
+
     var body: some View {
         ScrollView {
-            VStack(spacing: 16) {
+            VStack(spacing: spacing) {
                 NoticeBanner(notice: $notice)
-                let layout = isSideBySide ? AnyLayout(HStackLayout(alignment: .top, spacing: 20)) : AnyLayout(VStackLayout(spacing: 16))
+                let layout = isSideBySide ? AnyLayout(HStackLayout(alignment: .top, spacing: 16)) : AnyLayout(VStackLayout(spacing: 16))
                 layout {
-                    VStack(spacing: 16) { table }.frame(maxWidth: isSideBySide ? 320 : .infinity)
-                    VStack(spacing: 16) { bottom }.frame(maxWidth: .infinity)
+                    VStack(spacing: spacing) {
+                        table
+                        if isSideBySide, let heading { heading }
+                    }
+                    .frame(maxWidth: isSideBySide ? tableWidth : .infinity)
+                    VStack(spacing: spacing) {
+                        if !isSideBySide, let heading { heading }
+                        bottom
+                    }
+                    .frame(maxWidth: .infinity)
                 }
+                .environment(\.isSideBySide, isSideBySide)
             }
-            .padding()
+            .padding(.horizontal, isSideBySide ? 4 : 16) // Sideways, the phone's own margins are wide already.
+            .padding(.vertical, isSideBySide ? 4 : 16)
             .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
@@ -113,12 +129,12 @@ struct CardTable<Centre: View, Bottom: View>: View {
     }
 
     private var row: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 8) {
             HStack(alignment: .top, spacing: 8) {
                 ForEach(seats) { seat in
                     VStack(spacing: 4) {
                         SeatLabel(seat: seat)
-                        if isPlaying, centre == nil { PlayedCard(seat: seat, isTrickWon: seats.contains(where: \.isWinner)).frame(maxWidth: 80) }
+                        if isPlaying, centre == nil { PlayedCard(seat: seat, isTrickWon: seats.contains(where: \.isWinner)).frame(maxWidth: 58) }
                     }
                 }
             }
@@ -141,11 +157,16 @@ struct CardTable<Centre: View, Bottom: View>: View {
     }
 }
 
+extension EnvironmentValues {
+    /// True on a sideways phone, where your cards sit beside the table and there's little height to spare.
+    @Entry var isSideBySide = false
+}
+
 extension CardTable where Centre == Never {
     /// A trick-taking game: the middle of the table holds the played cards.
     init(status: String, seats: [SeatInfo], teams: TeamScores? = nil, isPlaying: Bool, notice: Binding<Notice?>,
-         @ViewBuilder bottom: () -> Bottom) {
-        self.init(status: status, seats: seats, teams: teams, isPlaying: isPlaying, notice: notice, centre: nil, bottom: bottom)
+         heading: HandHeading? = nil, @ViewBuilder bottom: () -> Bottom) {
+        self.init(status: status, seats: seats, teams: teams, isPlaying: isPlaying, notice: notice, centre: nil, heading: heading, bottom: bottom)
     }
 }
 

@@ -10,9 +10,10 @@ struct HandView: View {
     var drawn: Set<Card> = []
     var name = "Your hand"
     let tap: (Card) -> Void
+    @Environment(\.isSideBySide) private var isSideBySide
 
     var body: some View {
-        LazyVGrid(columns: CardGrid.columns, spacing: CardGrid.rowSpacing) {
+        HandGrid(minimumWidth: isSideBySide ? 42 : 46, rowSpacing: isSideBySide ? 8 : CardGrid.rowSpacing) {
             ForEach(cards, id: \.self) { card in
                 HandCard(card: card, isPlayable: playable.contains(card), isLifted: lifted.contains(card),
                          isNew: drawn.contains(card), tap: tap)
@@ -32,18 +33,18 @@ struct HandColumnsView: View {
     var drawn: Set<Card> = []
     let tap: (Card) -> Void
 
+    @Environment(\.isSideBySide) private var isSideBySide
     /// How much of each covered card shows: its rank.
-    private static let step = 30.0
+    private var step: Double { isSideBySide ? 24 : 30 }
 
     var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 46, maximum: 76), spacing: 6, alignment: .top)],
-                  spacing: CardGrid.rowSpacing) {
+        HandGrid(minimumWidth: isSideBySide ? 36 : 46, rowSpacing: isSideBySide ? 8 : CardGrid.rowSpacing) {
             ForEach(columns, id: \.self) { cards in
                 ZStack(alignment: .top) {
                     ForEach(Array(cards.enumerated()), id: \.element) { index, card in
                         HandCard(card: card, isPlayable: true, isLifted: lifted.contains(card),
                                  isNew: drawn.contains(card), tap: tap)
-                            .padding(.top, Double(index) * Self.step)
+                            .padding(.top, Double(index) * step)
                     }
                 }
             }
@@ -99,6 +100,8 @@ extension View {
 /// One card size for hands and sets, so they line up.
 enum CardGrid {
     static let columns = [GridItem(.adaptive(minimum: 46, maximum: 76), spacing: 6)]
+    /// For sets on a sideways phone: four across in half the width.
+    static let compactColumns = [GridItem(.adaptive(minimum: 38, maximum: 46), spacing: 4)]
     static let rowSpacing = 12.0
     static let maxWidth = 700.0
 }

@@ -65,6 +65,7 @@ struct ChoiceStyle: ButtonStyle {
             .font(.title3.bold())
             .lineLimit(1)
             .minimumScaleFactor(0.4)
+            .padding(.horizontal, 4)
             .frame(maxWidth: .infinity, minHeight: 44)
             .foregroundStyle(.black)
             .background(.white.opacity(configuration.isPressed ? 0.7 : 1), in: .rect(cornerRadius: 8))

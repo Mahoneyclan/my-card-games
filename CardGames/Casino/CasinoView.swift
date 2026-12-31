@@ -28,6 +28,7 @@ struct CasinoView: View {
             }
             HandView(cards: game.hands[CasinoModel.person], playable: model.isYourTurn ? Set(game.hands[CasinoModel.person]) : [],
                      lifted: Set([model.lifted].compactMap { $0 }), tap: model.lift)
+            StockCount(count: game.stock.count, isUnderHand: true)
         } else {
             CasinoScoreSheet(game: game, action: game.phase == .gameOver ? model.session.newGame : model.nextHand)
         }
@@ -52,6 +53,7 @@ struct CasinoView: View {
 private struct CasinoTable: View {
     let game: CasinoGame
     let model: CasinoModel
+    @Environment(\.isSideBySide) private var isSideBySide
 
     var body: some View {
         VStack(spacing: 8) {
@@ -62,7 +64,7 @@ private struct CasinoTable: View {
                     }
                 }
             }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 46, maximum: 54), spacing: 6)], spacing: 8) {
+            HandGrid(minimumWidth: isSideBySide ? 40 : 46, maximumWidth: isSideBySide ? 46 : 54, rowSpacing: 8) {
                 ForEach(game.loose, id: \.self) { card in
                     Button { model.pick(card) } label: {
                         CardView(card: card)
@@ -72,12 +74,23 @@ private struct CasinoTable: View {
                     .accessibilityAddTraits(model.pickedLoose.contains(card) ? .isSelected : [])
                 }
             }
-            Text("Stock: \(game.stock.count)").font(.caption)
+            StockCount(count: game.stock.count, isUnderHand: false)
         }
-        .frame(maxWidth: 360, minHeight: 176)
+        .frame(maxWidth: 360, minHeight: isSideBySide ? nil : 176)
         .disabled(model.lifted == nil)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("On the table")
+    }
+}
+
+/// Under the table, or under your hand on a sideways phone.
+private struct StockCount: View {
+    let count: Int
+    let isUnderHand: Bool
+    @Environment(\.isSideBySide) private var isSideBySide
+
+    var body: some View {
+        if isUnderHand == isSideBySide { Text("Stock: \(count)").font(.caption) }
     }
 }
 

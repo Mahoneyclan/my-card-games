@@ -40,12 +40,14 @@ struct CanastaView: View {
         }
         HandColumnsView(columns: game.hands[CanastaModel.person].columnsForCanasta, lifted: model.lifted,
                         drawn: Set(mine?.drawn ?? []), tap: model.lift)
-        CanastaSetsView(title: Seats.sideNames[Self.mySide], note: openingNote(game), sets: game.sets[Self.mySide],
-                        redThreeCount: game.redThrees[Self.mySide].count,
-                        laidNow: Set(mine?.laidThisTurn ?? []), isAdding: !model.lifted.isEmpty,
-                        tap: mine == nil ? nil : { model.tapSet($0) })
-        CanastaSetsView(title: Seats.sideNames[1 - Self.mySide], sets: game.sets[1 - Self.mySide],
-                        redThreeCount: game.redThrees[1 - Self.mySide].count)
+        SideBySideStack {
+            CanastaSetsView(title: Seats.sideNames[Self.mySide], note: openingNote(game), sets: game.sets[Self.mySide],
+                            redThreeCount: game.redThrees[Self.mySide].count,
+                            laidNow: Set(mine?.laidThisTurn ?? []), isAdding: !model.lifted.isEmpty,
+                            tap: mine == nil ? nil : { model.tapSet($0) })
+            CanastaSetsView(title: Seats.sideNames[1 - Self.mySide], sets: game.sets[1 - Self.mySide],
+                            redThreeCount: game.redThrees[1 - Self.mySide].count)
+        }
     }
 
     /// How far your side is from its first sets.
@@ -62,12 +64,14 @@ struct CanastaView: View {
             .init(id: $0, name: Seats.sideNames[$0], thisHand: result.sides[$0].total, total: game.scores[$0])
         }, buttonTitle: game.phase == .gameOver ? "New game" : "Next hand",
            action: game.phase == .gameOver ? model.session.newGame : model.nextHand)
-        ForEach(Seats.sideNames.indices, id: \.self) { side in
-            VStack(alignment: .leading, spacing: 4) {
-                Text(Seats.sideNames[side]).font(.subheadline.bold()).accessibilityAddTraits(.isHeader)
-                Text(breakdown(result.sides[side])).font(.footnote)
+        SideBySideStack {
+            ForEach(Seats.sideNames.indices, id: \.self) { side in
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(Seats.sideNames[side]).font(.subheadline.bold()).accessibilityAddTraits(.isHeader)
+                    Text(breakdown(result.sides[side])).font(.footnote)
+                }
+                .frame(maxWidth: CardGrid.maxWidth, alignment: .leading)
             }
-            .frame(maxWidth: CardGrid.maxWidth, alignment: .leading)
         }
     }
 

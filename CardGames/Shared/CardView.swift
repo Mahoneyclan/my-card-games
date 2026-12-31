@@ -92,6 +92,6 @@ extension Card {
 extension Text {
     /// A few words under a card. Very large text shrinks to the card's column instead of breaking inside a word.
     func captionUnderCard() -> some View {
-        font(.caption).lineLimit(1).minimumScaleFactor(0.5).dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        font(.caption).lineLimit(1).minimumScaleFactor(0.5).fixedSize(horizontal: false, vertical: true).dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }

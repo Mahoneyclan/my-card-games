@@ -28,6 +28,8 @@ Black Lady is a version of Hearts, chosen when you start a new game. Solo Whist 
 | `Shared/GameStorage.swift` | One small file per game. Behind a protocol, so tests use a stand-in |
 | `Shared/Records.swift` | Counts each finished game once, and keeps wins, losses and streaks |
 | `Tips/` | The optional "Shout me a coffee" section on About. The App Store sits behind `TipShop` so it can be tested |
+| `Shared/HandGrid.swift` | Lays out a hand in centred rows |
+| `Shared/HandHeading.swift`, `Shared/SideBySideStack.swift` | Pieces that move beside each other on a sideways phone (`isSideBySide`, set by `CardTable`) |
 | `Shared/TwoPlayers.swift` | The two seats in Cribbage, Pinochle and Casino |
 | `Shared/OverlappedCards.swift` | A row of overlapped cards, for Cribbage's count and Casino's builds |
 | `Shared/VersionButtons.swift` | Swaps between versions of a game: Hearts and Black Lady, Whist and Solo Whist |

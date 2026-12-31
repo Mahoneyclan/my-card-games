@@ -7,6 +7,7 @@ struct SetsView: View {
     let isAdding: Bool
     var drawn: Card?
     let tap: (Int, Card) -> Void
+    @Environment(\.isSideBySide) private var isSideBySide
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -14,12 +15,15 @@ struct SetsView: View {
             if sets.isEmpty {
                 Text("None yet. Tap three or more cards, then Make set.").font(.footnote)
             }
-            ForEach(sets.indices, id: \.self) { index in
-                SetRow(cards: sets[index]) { card in
-                    Button { tap(index, card) } label: { CardView(card: card).newTag(card == drawn) }
-                        .buttonStyle(CardButtonStyle())
-                        .accessibilityLabel("\(card.name), in set \(index + 1)")
-                        .accessibilityHint(isAdding ? "Adds the lifted cards to this set" : "Takes this card out of the set")
+            // Two across on a sideways phone, so every set can be seen with your hand.
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .top), count: isSideBySide ? 2 : 1), spacing: 8) {
+                ForEach(sets.indices, id: \.self) { index in
+                    SetRow(cards: sets[index]) { card in
+                        Button { tap(index, card) } label: { CardView(card: card).newTag(card == drawn) }
+                            .buttonStyle(CardButtonStyle())
+                            .accessibilityLabel("\(card.name), in set \(index + 1)")
+                            .accessibilityHint(isAdding ? "Adds the lifted cards to this set" : "Takes this card out of the set")
+                    }
                 }
             }
         }
@@ -33,12 +37,13 @@ struct ShownHandView: View {
     let layout: MeldLayout
     /// Whose sets the extra cards were added to.
     var laidOffTitle = ""
+    @Environment(\.isSideBySide) private var isSideBySide
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title).font(.subheadline.bold()).accessibilityAddTraits(.isHeader)
             if !layout.deadwood.isEmpty {
-                LazyVGrid(columns: CardGrid.columns, alignment: .leading, spacing: CardGrid.rowSpacing) {
+                LazyVGrid(columns: isSideBySide ? CardGrid.compactColumns : CardGrid.columns, alignment: .leading, spacing: CardGrid.rowSpacing) {
                     ForEach(layout.deadwood, id: \.self) { CardView(card: $0) }
                 }
             }
@@ -55,9 +60,10 @@ struct ShownHandView: View {
 private struct SetRow<Content: View>: View {
     let cards: [Card]
     @ViewBuilder let content: (Card) -> Content
+    @Environment(\.isSideBySide) private var isSideBySide
 
     var body: some View {
-        LazyVGrid(columns: CardGrid.columns, alignment: .leading, spacing: CardGrid.rowSpacing) {
+        LazyVGrid(columns: isSideBySide ? CardGrid.compactColumns : CardGrid.columns, alignment: .leading, spacing: CardGrid.rowSpacing) {
             ForEach(cards, id: \.self, content: content)
         }
         .padding(6)

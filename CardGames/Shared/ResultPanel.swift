@@ -17,11 +17,14 @@ struct ResultCard<Lines: View>: View {
     let action: () -> Void
     @ViewBuilder let lines: Lines
     @Environment(\.recordSummary) private var recordSummary
+    @Environment(\.isSideBySide) private var isSideBySide
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: isSideBySide ? 8 : 16) {
             Text(title).font(.title2.bold()).multilineTextAlignment(.center)
-            Grid(horizontalSpacing: 24, verticalSpacing: 8) { lines }
+            Grid(horizontalSpacing: isSideBySide ? 14 : 24, verticalSpacing: isSideBySide ? 3 : 8) { lines }
+                .font(isSideBySide ? .subheadline : .body)
+                .fixedSize(horizontal: false, vertical: true)
                 .lineLimit(1) // Very large text shrinks to fit instead of breaking inside a word or number.
                 .minimumScaleFactor(0.4)
             if let recordSummary { Text(recordSummary).font(.subheadline).multilineTextAlignment(.center) }
@@ -30,7 +33,7 @@ struct ResultCard<Lines: View>: View {
                 .foregroundStyle(.white)
                 .controlSize(.large)
         }
-        .padding()
+        .padding(isSideBySide ? 12 : 16)
         .background(.background, in: .rect(cornerRadius: 16))
         .foregroundStyle(Color.primary) // Not `.primary`: that would inherit the table's white.
     }

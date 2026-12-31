@@ -21,12 +21,16 @@ struct CribbageView: View {
     @ViewBuilder
     private func bottom(_ game: CribbageGame) -> some View {
         if isHandOver(game) {
-            ResultPanel(title: game.phase == .gameOver ? TwoPlayers.winnerText(game.winner) : "Hand \(game.handNumber) finished",
-                        rows: TwoPlayers.names.indices.map {
-                            .init(id: $0, name: TwoPlayers.names[$0], thisHand: game.scores[$0] - game.startingScores[$0], total: game.scores[$0])
-                        }, buttonTitle: game.phase == .gameOver ? "New game" : "Next hand",
-                        action: game.phase == .gameOver ? model.session.newGame : model.nextHand)
-            ForEach(game.counts, id: \.title) { CountedHand(count: $0, starter: game.cutCard) }
+            SideBySideStack {
+                ResultPanel(title: game.phase == .gameOver ? TwoPlayers.winnerText(game.winner) : "Hand \(game.handNumber) finished",
+                            rows: TwoPlayers.names.indices.map {
+                                .init(id: $0, name: TwoPlayers.names[$0], thisHand: game.scores[$0] - game.startingScores[$0], total: game.scores[$0])
+                            }, buttonTitle: game.phase == .gameOver ? "New game" : "Next hand",
+                            action: game.phase == .gameOver ? model.session.newGame : model.nextHand)
+                VStack(spacing: 8) {
+                    ForEach(game.counts, id: \.title) { CountedHand(count: $0, starter: game.cutCard) }
+                }
+            }
         } else {
             if game.phase == .discarding {
                 TableButtonRow {
@@ -69,7 +73,7 @@ private struct CribbageCount: View {
     let game: CribbageGame
 
     var body: some View {
-        HStack(alignment: .top, spacing: 16) {
+        HStack(alignment: .top, spacing: 4) { // The two columns just fit beside a sideways hand.
             VStack(spacing: 6) {
                 Group { if let starter = game.starter { CardView(card: starter) } else { CardBack().accessibilityHidden(true) } }
                     .frame(width: 60)
@@ -95,13 +99,14 @@ private struct CribbageCount: View {
 private struct CountedHand: View {
     let count: CribbageGame.Count
     let starter: Card
+    @Environment(\.isSideBySide) private var isSideBySide
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: isSideBySide ? 3 : 6) {
             Text("\(count.title): \(count.points.total)").font(.subheadline.bold()).accessibilityAddTraits(.isHeader)
-            HStack(spacing: 6) {
-                ForEach(count.cards, id: \.self) { CardView(card: $0).frame(maxWidth: 46) }
-                CardView(card: starter).frame(maxWidth: 46).padding(.leading, 10).accessibilityLabel("Starter, \(starter.name)")
+            HStack(spacing: isSideBySide ? 4 : 6) {
+                ForEach(count.cards, id: \.self) { CardView(card: $0).frame(maxWidth: isSideBySide ? 34 : 46) }
+                CardView(card: starter).frame(maxWidth: isSideBySide ? 34 : 46).padding(.leading, 10).accessibilityLabel("Starter, \(starter.name)")
             }
             Text(count.points.summary).font(.footnote)
         }

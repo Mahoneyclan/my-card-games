@@ -61,10 +61,12 @@ struct GinRummyView: View {
                   total: game.finalScores[$0])
         }, buttonTitle: game.phase == .gameOver ? "New game" : "Next hand",
            action: game.phase == .gameOver ? model.session.newGame : model.nextHand)
-        ForEach(Self.names.indices, id: \.self) { seat in
-            let layout = result.layouts[seat]
-            ShownHandView(title: "\(Self.names[seat]): \(layout.deadwoodValue) left over", layout: layout,
-                          laidOffTitle: seat == GinRummyModel.person ? "Added to Ann's sets" : "Added to your sets")
+        SideBySideStack {
+            ForEach(Self.names.indices, id: \.self) { seat in
+                let layout = result.layouts[seat]
+                ShownHandView(title: "\(Self.names[seat]): \(layout.deadwoodValue) left over", layout: layout,
+                              laidOffTitle: seat == GinRummyModel.person ? "Added to Ann's sets" : "Added to your sets")
+            }
         }
     }
 

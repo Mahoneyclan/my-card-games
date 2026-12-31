@@ -10,6 +10,7 @@ struct PilesView: View {
     let canTake: Bool
     let draw: () -> Void
     let take: () -> Void
+    @Environment(\.isSideBySide) private var isSideBySide
 
     var body: some View {
         HStack(alignment: .top, spacing: 16) {
@@ -29,7 +30,7 @@ struct PilesView: View {
         Button(action: action) {
             VStack(spacing: 6) {
                 card()
-                    .frame(width: 72)
+                    .frame(width: isSideBySide ? 58 : 72)
                     .padding(4)
                     .overlay(RoundedRectangle(cornerRadius: 10).stroke(.white, lineWidth: isEnabled ? 3 : 0))
                 Text(title).font(.caption).underline(isEnabled).fixedSize()
