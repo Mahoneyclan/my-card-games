@@ -32,7 +32,7 @@ struct HeartsView: View {
             ResultPanel(title: "Hand \(game.handNumber) finished", rows: rows(game),
                         buttonTitle: "Next hand", action: model.nextHand)
         case .gameOver:
-            ResultPanel(title: winnerText(game), rows: rows(game),
+            ResultPanel(title: Seats.winnerText(game.winners), rows: rows(game),
                         buttonTitle: "New game", action: { model.newGame(game.variant) })
         }
     }
@@ -43,9 +43,7 @@ struct HeartsView: View {
             guard let turn = game.turn, turn == HeartsModel.person else {
                 return "\(Self.names[game.trick.nextSeat]) is playing"
             }
-            guard let suit = game.trick.ledSuit else { return "Your turn: lead any card" }
-            let canFollow = game.legalCards.contains { $0.suit == suit }
-            return canFollow ? "Your turn: follow \(suit.name)" : "Your turn: no \(suit.name), play any card"
+            return game.trick.prompt(legalCards: game.legalCards)
         case .trickComplete:
             guard let winner = game.trick.winningSeat else { return "" }
             let points = game.trick.cards.reduce(0) { $0 + game.variant.penalty(for: $1) }
@@ -76,12 +74,6 @@ struct HeartsView: View {
         guard let sweeper = game.sweeper else { return nil }
         let taken = game.variant == .basic ? "every heart" : "every heart and the queen of spades"
         return "\(Self.names[sweeper]) took \(taken)! Everyone else scores \(game.variant.pointsPerHand)."
-    }
-
-    private func winnerText(_ game: HeartsGame) -> String {
-        if game.winners == [HeartsModel.person] { return "You win!" }
-        let names = game.winners.map { Self.names[$0] }.formatted(.list(type: .and))
-        return game.winners.count == 1 ? "\(names) wins" : "It's a tie: \(names)"
     }
 }
 

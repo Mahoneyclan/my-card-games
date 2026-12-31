@@ -1,6 +1,15 @@
 // Shown when a hand or a game ends: what everyone scored, and one button to carry on. Shared by every game.
 import SwiftUI
 
+extension Seats {
+    /// The heading at the end of a game where everyone plays for themselves.
+    static func winnerText(_ winners: [Int]) -> String {
+        if winners == [0] { return "You win!" }
+        let names = winners.map { names[$0] }.formatted(.list(type: .and))
+        return winners.count == 1 ? "\(names) wins" : "It's a tie: \(names)"
+    }
+}
+
 struct ResultPanel: View {
     struct Row: Identifiable {
         let id: Int
@@ -35,6 +44,8 @@ struct ResultPanel: View {
                     .accessibilityElement(children: .combine)
                 }
             }
+            .lineLimit(1) // Very large text shrinks to fit instead of breaking inside a word or number.
+            .minimumScaleFactor(0.4)
             Button(buttonTitle, action: action)
                 .buttonStyle(.borderedProminent)
                 .foregroundStyle(.white)

@@ -1,4 +1,4 @@
-// Choices and headings for games with trumps. Shared by Five Hundred and Euchre.
+// Choices, headings and prompts for trick-taking games, mostly those with trumps.
 import SwiftUI
 
 /// The four suits in a row, for naming trumps or a joker.
@@ -34,6 +34,15 @@ struct ContractLine: View {
             }
         }
         .font(.subheadline)
+    }
+}
+
+extension Trick {
+    /// What to tell the person when it's their turn, in games without bowers.
+    func prompt(legalCards: [Card]) -> String {
+        guard let suit = ledSuit else { return "Your turn: lead any card" }
+        let canFollow = legalCards.contains { $0.suit == suit }
+        return canFollow ? "Your turn: follow \(suit.name)" : "Your turn: no \(suit.name), play any card"
     }
 }
 

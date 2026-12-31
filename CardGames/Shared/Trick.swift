@@ -42,6 +42,12 @@ struct Trick: Codable, Equatable, Sendable {
         winningCard.flatMap(seat(playing:))
     }
 
+    /// The highest trump, or the highest card of the suit led if nobody has trumped. For games without bowers.
+    func winningCard(trumps: Suit?) -> Card? {
+        guard let trumps else { return winningCard }
+        return cards.filter { $0.suit == trumps }.max { $0.rank < $1.rank } ?? winningCard
+    }
+
     func seat(playing card: Card) -> Int? {
         cards.firstIndex(of: card).map { seats[$0] }
     }

@@ -4,7 +4,7 @@
 
 My Card Games is a free app for iPhone and iPad with a handful of classic card games to play against the computer.
 
-- Five games so far: Hearts (with its Black Lady version), Gin Rummy, Five Hundred, Euchre and Canasta.
+- Six games so far: Hearts (with its Black Lady version), Gin Rummy, Five Hundred, Euchre, Canasta and Oh Hell.
 - Every game uses the same table, cards and buttons, so once you know one you can find your way around the rest.
 - Each game has a Rules page that explains how to play and score.
 - The computer players only know what a person in their seat could see. They play sensibly, but they're not experts.

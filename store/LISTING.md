@@ -2,12 +2,12 @@
 
 The single source for this app's words in App Store Connect. Edit here first.
 
-**Status:** being prepared for TestFlight (external testers). No App Store Connect record confirmed yet.
+**Status:** being prepared for TestFlight (external testers). App Store Connect record created and version 1.0 build 1 uploaded on 31 Dec 2026.
 
 ## Store record
 | Field | Value |
 |---|---|
-| Name (30 at most) | My Card Games: Deal Me In (26). Not yet checked in App Store Connect or for trademarks |
+| Name (30 at most) | My Card Games: Deal Me In (26). Accepted by App Store Connect. Not checked for trademarks |
 | Subtitle (30) | Classic games, one table (23) |
 | Bundle ID | `com.mahoney.mycardgames` |
 | Category | Games: Card |
@@ -20,7 +20,7 @@ The single source for this app's words in App Store Connect. Edit here first.
 | Age rating | "None" or "No" to every question. No betting, simulated or real: the games are played for points only |
 
 ## TestFlight: what to test
-Thanks for trying My Card Games. There are five games so far: Hearts (with its Black Lady version), Gin Rummy, Five Hundred, Euchre and Canasta.
+Thanks for trying My Card Games. There are six games so far: Hearts (with its Black Lady version), Gin Rummy, Five Hundred, Euchre, Canasta and Oh Hell.
 
 Please play whichever ones you know and tell me:
 - anything that breaks the rules as you know them
@@ -37,6 +37,7 @@ My Card Games is a small set of classic card games to play against the computer 
 • Five Hundred
 • Euchre
 • Canasta
+• Oh Hell
 
 Every game uses the same table, cards and buttons, so once you know one you can find your way around the rest. Each has a Rules page that explains how to play and score.
 

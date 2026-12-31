@@ -31,7 +31,7 @@ Black Lady is a version of Hearts, chosen when you start a new game. Five Hundre
 `ContentView.swift` is the home screen and `AboutView.swift` has the version, help and privacy links.
 
 ## Saved games
-Each game saves under a permanent name: `hearts`, `gin-rummy`, `five-hundred`, `euchre` and `canasta`. These names, and the names of suits and ranks inside the files, must never change, or people would lose their games. New saved fields must be optional or have a default. `OldSaveTests.swift` checks that older saves still open.
+Each game saves under a permanent name: `hearts`, `gin-rummy`, `five-hundred`, `euchre`, `canasta` and `oh-hell`. These names, and the names of suits and ranks inside the files, must never change, or people would lose their games. New saved fields must be optional or have a default. `OldSaveTests.swift` checks that older saves still open.
 
 ## Adding a game
 1. Add a folder with the files above, using the shared table and hand.
