@@ -17,8 +17,8 @@ final class FiveHundredModel {
 
     private var storedSelection = Selection()
 
-    init(storage: any GameStorage, pause: GameSession<FiveHundredGame>.Pause? = nil) {
-        session = GameSession(saveName: "five-hundred", storage: storage, pause: pause) {
+    init(storage: any GameStorage, records: RecordBook? = nil, pause: GameSession<FiveHundredGame>.Pause? = nil) {
+        session = GameSession(saveName: "five-hundred", storage: storage, records: records, pause: pause) {
             var generator = SystemRandomNumberGenerator()
             return FiveHundredGame(using: &generator)
         } nextStep: { game in

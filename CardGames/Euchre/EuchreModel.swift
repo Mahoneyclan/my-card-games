@@ -17,8 +17,8 @@ final class EuchreModel {
 
     private var storedSelection = Selection()
 
-    init(storage: any GameStorage, pause: GameSession<EuchreGame>.Pause? = nil) {
-        session = GameSession(saveName: "euchre", storage: storage, pause: pause) {
+    init(storage: any GameStorage, records: RecordBook? = nil, pause: GameSession<EuchreGame>.Pause? = nil) {
+        session = GameSession(saveName: "euchre", storage: storage, records: records, pause: pause) {
             var generator = SystemRandomNumberGenerator()
             return EuchreGame(using: &generator)
         } nextStep: { game in

@@ -88,3 +88,10 @@ extension Rank {
 extension Card {
     var name: String { suit.map { "\(rank.name) of \($0.name)" } ?? rank.name }
 }
+
+extension Text {
+    /// A few words under a card. Very large text shrinks to the card's column instead of breaking inside a word.
+    func captionUnderCard() -> some View {
+        font(.caption).lineLimit(1).minimumScaleFactor(0.5).dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    }
+}

@@ -1,4 +1,4 @@
-// The About page: version, how to get help, privacy and licence. Opened from the home screen.
+// The About page: version, how to get help, privacy, licence and the optional tips. Opened from the home screen.
 import SwiftUI
 
 /// Contact details and links. They must match README.md, SUPPORT.md and PRIVACY.md.
@@ -15,6 +15,7 @@ enum AppInfo {
 }
 
 struct AboutView: View {
+    let tips: TipStore
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -31,14 +32,16 @@ struct AboutView: View {
                     Text("I'm a novice developer and make this app as a hobby, in my spare time. I'm happy to help and I read every message, but replies and fixes may take a while, and some problems may be beyond what I can fix.")
                 }
                 Section("Privacy") {
-                    Text("Your games are saved on this device. The app doesn't collect anything or use the internet.")
+                    Text("Your games and scores are saved on this device. The app doesn't collect anything. It only goes online to ask Apple about the optional tips.")
                     link("Privacy policy", AppInfo.privacyPolicy)
                 }
                 Section("Licence") {
                     Text("My Card Games is free software under the GNU General Public License v3.0. It comes with no warranty.")
                     link("Source code", AppInfo.sourceCode)
                 }
+                CoffeeSection(store: tips)
             }
+            .task { await tips.load() }
             .navigationTitle("About")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

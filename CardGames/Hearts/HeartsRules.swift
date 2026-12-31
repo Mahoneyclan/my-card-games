@@ -27,8 +27,8 @@ extension HeartsVariant {
                 "Tap a card to play it. Cards you can't play now are darker.",
                 "The hand stops once every \(isBlackLady ? "heart and the queen of spades have" : "heart has") been played, because nothing else can score.",
                 "If players tie for the lowest score, they share the win.",
-                isBlackLady ? "For Hearts without the queen of spades, tap New and choose Hearts."
-                    : "For Black Lady, where the queen of spades costs 13 points, tap New and choose it.",
+                isBlackLady ? "For Hearts without the queen of spades, tap Hearts under your cards."
+                    : "For Black Lady, where the queen of spades costs 13 points, tap Black Lady under your cards.",
                 "Your game is saved as you play."
             ])
     }

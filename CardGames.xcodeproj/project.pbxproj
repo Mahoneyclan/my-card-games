@@ -7,40 +7,63 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		011842FFAE9C4E02788D638B /* CasinoRulesPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 698AAA5EE7E1AC2BEE6248D8 /* CasinoRulesPage.swift */; };
 		0516AEB2EB11827EF7724743 /* EuchreComputerCaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12F2C8FABD3C4E3345B158D7 /* EuchreComputerCaller.swift */; };
 		06284E0FAEC387F1265A45F2 /* FiveHundredRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAA633DA690EFED1B5426DA /* FiveHundredRules.swift */; };
+		0904AE9014BBEF9AE596773D /* WhistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D635ED7817C6CD77D7D1CDE7 /* WhistTests.swift */; };
+		0C443953DAB914F3FBD74DD4 /* VersionButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028F56FAE5861EA2853530D0 /* VersionButtons.swift */; };
 		0ED1A328A7374E29DC4A3C10 /* TrumpPanels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC5356050428795DEFF0A6A /* TrumpPanels.swift */; };
 		1121B2C42D34040121F16C55 /* OhHellGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14F45DD8C50436768AFEDA00 /* OhHellGame.swift */; };
 		12EE667A32ECAD44D34F42FF /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E2BF2EE57AC011AE0D76A20 /* TestSupport.swift */; };
+		16405375B61CAD721885425E /* CasinoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A4F5D235FEDD21BAF2F56EF /* CasinoView.swift */; };
 		175AA0644C38440E2F7E063B /* GinRummyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FE32172573E9305A7AC6CFD /* GinRummyView.swift */; };
 		179C0893079F552F88647E87 /* Melds.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC234DA863D318BF1A41C0DC /* Melds.swift */; };
 		18573E32E0AFD32E37C5B96A /* GinRummyRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EF57F21F84AF787807F060B /* GinRummyRules.swift */; };
+		1A7F472499CCB5AB04AE02A5 /* PinochleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4661C9E26B31DC64D1D7F22C /* PinochleView.swift */; };
 		1CE0F118BE5DE3D383FCD3B8 /* CanastaRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F11832C87904BB609F28CDA /* CanastaRules.swift */; };
+		1D912B0FF9570B997AFB6F50 /* CasinoGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D99660FE561BA8F5460B6F1 /* CasinoGame.swift */; };
 		1EBC6E6A0DAFC50D3F7DE403 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD8927DFFA22815BBEDF995 /* Card.swift */; };
+		2135841EDA2FDCF5DD49EF09 /* WhistModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 558D2A85357021DBF39CF824 /* WhistModel.swift */; };
 		2325208F563E742F3F5D3FAB /* HeartsModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D708EE39751FD0173670BA /* HeartsModelTests.swift */; };
 		243F241D380CBBCE53AFB322 /* ResultPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FEBD3898CBFF59DC3A7101B /* ResultPanel.swift */; };
 		24746E6B9A81F4BF6A0CA889 /* BidPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62FC23FC51E9E6F22A025811 /* BidPanel.swift */; };
 		280799E9923F0D49AF30721A /* MeldTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCCCA26C26E8ADC46B0281EF /* MeldTests.swift */; };
+		2E445F0FFE6CA72CA2F59DFE /* PinochleComputerPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9A3E8E3CD1E3C6CF1605ED /* PinochleComputerPlayer.swift */; };
+		2F93349592D2642E29E799FF /* CoffeeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 975F3A0C8FE1F2EACE17E4FE /* CoffeeSection.swift */; };
 		317DCD31298750BECC4CEF41 /* PlayACardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D1E5D7846FDCE699C143DA /* PlayACardTests.swift */; };
 		325C41FD2D2C40FE36A94805 /* EuchreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 339D5832FABB97C0D57C9A25 /* EuchreView.swift */; };
+		33A16C266EB17AAC7BDC010A /* CribbageComputerPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B5EEF8551BF64A9EF5EA332 /* CribbageComputerPlayer.swift */; };
+		39293F855FA1A8C3070440D6 /* SoloWhistComputerPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D88EA53D6B5C114816535F2 /* SoloWhistComputerPlayer.swift */; };
+		3A0965965FFB64C045601139 /* TipStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD6605FC7F59660B2D008719 /* TipStore.swift */; };
+		3A8C6C1F10F905E426B5285F /* PinochleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60120F78AFAC9E68B76537B /* PinochleTests.swift */; };
 		3EB7E17A0BC7BFEBE4255503 /* GameStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A08BA048089530784DDCA6AC /* GameStorage.swift */; };
 		3FAE378396BA477695FF848F /* TrumpComputerPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 829FEB5DDCAEE4A22C61E62E /* TrumpComputerPlayer.swift */; };
+		4252FBEF862DBAF06E055377 /* CasinoMoves.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31BFC932EA7C5C069C73263F /* CasinoMoves.swift */; };
 		443517AC0D12A49BC7516FB4 /* GinRummyComputerPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E7CAE561813906BDFD8FF5 /* GinRummyComputerPlayer.swift */; };
 		47324A1FC55644A83DA38F0C /* OhHellModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 770EC0CD453DEDEC7F803B32 /* OhHellModel.swift */; };
 		478D1D5E0100F243F3635A3B /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20DA31DFD309FBF6BE1755CE /* CardView.swift */; };
 		48041FA053B66F1EB5B887E0 /* HeartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7154D542BAA50371B58D43 /* HeartsView.swift */; };
 		4C310CD6EF6A864FDFC2EF5E /* HandView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFA993803F1BAE6CE5DAB32 /* HandView.swift */; };
+		4D2EDC3FDC07CA0CE295C232 /* CribbageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A920027D4ACD9CCF45E9D3 /* CribbageTests.swift */; };
 		4D4AE6F2AB6FF6E4236CAC55 /* CardGamesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFC8671828D732B34D57E100 /* CardGamesApp.swift */; };
+		521690289A3E3F7626C80B79 /* CasinoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8BF6588517F2EDBBF6F565 /* CasinoTests.swift */; };
 		5716FC7331E1FCA5672D00E4 /* CanastaMelding.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE20A27C2A3000781325C830 /* CanastaMelding.swift */; };
 		58E966296A99771A93E7AB56 /* CanastaSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0F0598AA4F5124A08D3A8F /* CanastaSet.swift */; };
+		59093EA13CBF9C5D914F1400 /* TipStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B5BED6A46E0CB200C44546E /* TipStoreTests.swift */; };
 		5B24F30439CA9AE2B643518C /* HeartsComputerPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D11EAB60F8CB1A7787922AEB /* HeartsComputerPlayer.swift */; };
 		6204E5C52562F94F4D5D9C4E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 15A4DF9038959E2EF997CF91 /* PrivacyInfo.xcprivacy */; };
+		62DAFAC7685A5CEB3D0451C7 /* CasinoComputerPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 057CAB98E92A7C92E11FFC76 /* CasinoComputerPlayer.swift */; };
+		686E4D37DFB3A4BAAC91300F /* PinochleRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 352A75AA14F08490C911C7CE /* PinochleRules.swift */; };
 		6C1194E4FE55AEA7D9A9CD95 /* CardTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9FD76D13BB833D71FAFA114 /* CardTable.swift */; };
+		6D6F26F48EADE6B76B74FC08 /* SoloWhistComputerBidder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72751302F18777EADBD02EF8 /* SoloWhistComputerBidder.swift */; };
+		6E30F993C1E0E05D81CF702D /* ScoresView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4B6B29856752121B6C7FA6 /* ScoresView.swift */; };
 		6F8833C1345DBF55D39D171B /* HeartsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 499C6826AEDD890F96B4C0FA /* HeartsModel.swift */; };
 		74144B5C197167AB380FFC28 /* EuchreGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2894B7629633B022F3AD5C78 /* EuchreGame.swift */; };
 		7841F44AB04FF5086A5A39EB /* GinRummyModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A20D99134305C0D0E6D6EA /* GinRummyModel.swift */; };
+		795DA0B99D7C75C95B5BE947 /* SoloWhistRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F0F2E11D1BC2368C6BC04C3 /* SoloWhistRules.swift */; };
 		79D0E710A826BD30D680279E /* OhHellComputerPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E48CC0390C3241211E08CE4 /* OhHellComputerPlayer.swift */; };
 		7AD0373E6322B2CB03EF5115 /* Strain.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB82600609BC552665D85285 /* Strain.swift */; };
+		7CE84DF4E01CE68A8C02FCBA /* PinochleModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7F3EA1141FC6B4CED17224 /* PinochleModel.swift */; };
 		7F5004A74E146C31BA500F95 /* HeartsComputerPlayerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEA7495E40449CC56BD14D7B /* HeartsComputerPlayerTests.swift */; };
 		7FB7E53221DCC1FA59D5E9DB /* HeartsGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = C68EFBF6EB13F135FE324EEB /* HeartsGame.swift */; };
 		816656B4F7A376F9D5631F26 /* PilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53815659F8331D8D22FB7FCF /* PilesView.swift */; };
@@ -52,32 +75,54 @@
 		8D63EDF1DB2EB6CDC3C151D1 /* FiveHundredTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1541793498D54D28548C6C8 /* FiveHundredTests.swift */; };
 		8EDF576E94D3B210BEE81BF0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CD216DB8E4866CB4B59A4C /* ContentView.swift */; };
 		8F9C8B5A156F8957698DB58C /* SetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12C3BC5D878E9A407DC42229 /* SetsView.swift */; };
+		9461CADABF038FC1EFE26485 /* SoloWhistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C322049F3DA16F42B05C9DD6 /* SoloWhistView.swift */; };
+		992FFA7D7D2FA7CF0D57D0B1 /* WhistGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28081FED3E0AD98EC4783FA /* WhistGame.swift */; };
 		9DA2D3BDD1CB385DA8CEA9B6 /* OhHellRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67A52D64C2421F2ADEC956CF /* OhHellRules.swift */; };
 		9E34E8C37ECB9B8C964BA453 /* OhHellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E515FC2758F81038BD056B46 /* OhHellView.swift */; };
+		9EEA516E32B4A29D645433A2 /* SoloWhistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 347FEBC005E5EAD14D0E453B /* SoloWhistTests.swift */; };
+		A236F3979AA80FE03207F691 /* TwoPlayers.swift in Sources */ = {isa = PBXBuildFile; fileRef = E92A40C49B0C4BF4B422038C /* TwoPlayers.swift */; };
 		A40721CC0891F0DD411D4164 /* EuchreModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AAF00A5E4755C755768EF59 /* EuchreModel.swift */; };
 		A45629A6BC18E64214F0AAEC /* Trick.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50D677D4D3A972476EC60CA /* Trick.swift */; };
 		A4D7E05E226D184D9D0A32C9 /* FiveHundredModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A997314400B01CBEB7472CF /* FiveHundredModel.swift */; };
+		A8129B6E6EE790F0D172C59D /* WhistVersions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F131916E4D186EA1A213F3A5 /* WhistVersions.swift */; };
 		A8FDA5603E907B90183F6155 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F32B44CA4E2C142F998F51 /* AboutView.swift */; };
+		ADFAB66BDC6D88E647013922 /* OverlappedCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20B7C095096F85747AE732D4 /* OverlappedCards.swift */; };
 		AEDBD6BAB47C303B4827D86F /* GinRummyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37F696D6DEC5EAFAFF21A0CE /* GinRummyTests.swift */; };
 		AFF8069D0F40A54E286AFC67 /* HandStrength.swift in Sources */ = {isa = PBXBuildFile; fileRef = E40B1708365FC5963283EA5F /* HandStrength.swift */; };
 		B1561217DD18057A3182D526 /* CanastaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA897D5943DB2CCB321E6AF /* CanastaView.swift */; };
 		B2455AA48A5D046B146A38B1 /* FiveHundredGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = F62548A3EC85B71FF4F302AF /* FiveHundredGame.swift */; };
 		B56011D20DB3A858AF01809A /* GameScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE1DF74EFEB0DFB8B98584C1 /* GameScreen.swift */; };
+		B5EDC8F150A094FC13AD27DB /* Tips.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 8FB43306DCF5634EE1828C0A /* Tips.storekit */; };
+		B7B3351307B1D736827EF3DB /* CribbageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC37E70920612E2004F47B6F /* CribbageModel.swift */; };
+		B81EA2EBFE6D1B7AC1DBBBBA /* WhistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C08EBC4300668D0F8238C10 /* WhistView.swift */; };
 		B941D5B65176366FE35C6A95 /* CanastaComputerPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E703E2D3F29661DD2778EF87 /* CanastaComputerPlayer.swift */; };
 		BD835BA66E217156DC2A1D4B /* EuchreRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630F31042B6C1762C6504E66 /* EuchreRules.swift */; };
 		BE5EE8B9CE1ED04E37977206 /* FiveHundredComputerBidder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F036F12224A9ADB6ECBCB23 /* FiveHundredComputerBidder.swift */; };
 		C3807A7ACCCE846427634564 /* FiveHundredBid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D4E6BB85FD3228FFA684BB8 /* FiveHundredBid.swift */; };
+		C3D62FADA134E1DC22A7FAB2 /* SoloWhistModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239DBCB4402444EDBBA81FF2 /* SoloWhistModel.swift */; };
+		C4299E222C0CDE0E22DD5BD9 /* CribbageScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7FDB0052A50CBC1065FFD55 /* CribbageScore.swift */; };
 		CBF04AB4D1748F9B210BCBBA /* GinRummyGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64BCA84B0E4403B73C58146A /* GinRummyGame.swift */; };
+		CD3B2C7CF0DE0798CD32C42B /* RecordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7D538B685D291CC62A98230 /* RecordTests.swift */; };
 		CDF97A8125BBF4103F3BBF54 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6C3E4B73447BCA6AB57CA54C /* Assets.xcassets */; };
+		D292268E6ABE6A7B87CD92EF /* SoloWhistAuction.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF2FFA57CAFC35FE25ED748E /* SoloWhistAuction.swift */; };
 		D9D2B3C29AAA76F6CEBE2F50 /* EuchreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B08C4A4FECC0D06D765CCDEF /* EuchreTests.swift */; };
 		DAD004E3277A975EC12467EE /* TrumpTrick.swift in Sources */ = {isa = PBXBuildFile; fileRef = 060021144ED7C3493D626662 /* TrumpTrick.swift */; };
 		DB4F90D4DA12190B596A9F8D /* FiveHundredView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6947F63FAC9714CC71DDAE0 /* FiveHundredView.swift */; };
 		DC200C8254440EF70A3FC0BA /* CanastaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B48ADF34185DDB2DA087F346 /* CanastaTests.swift */; };
+		DC3CC44A4C3F7448B4F45EAB /* CribbageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B508914CA2A6AB6322E42C7 /* CribbageView.swift */; };
+		DCFB09D8708F867D59BA67C2 /* CribbageGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6CDD2FD303FEF905E5EC65 /* CribbageGame.swift */; };
 		DD6D44B1B18AEADCB7D0FE93 /* CanastaModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36E72DE141BA81EFBDAAE59E /* CanastaModel.swift */; };
+		DDC75BCD1B706B572C7C5B99 /* WhistRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02129467F557B0B02DF5967B /* WhistRules.swift */; };
 		DEA28D1C587194764BC48E91 /* TableNewsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F6F419B4B3A6381108EFF8 /* TableNewsTests.swift */; };
 		E054BFC1D95650906D9CD000 /* CanastaGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59E7C8A0D5206C86629BD9FD /* CanastaGame.swift */; };
 		E6BAFE3CFAAC9E2892F319D1 /* RulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBAC8B95A740634778DE90FB /* RulesView.swift */; };
+		EC8193552B7179B4C69A3A88 /* CribbageRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE1DA649D13EA35B490C6B10 /* CribbageRules.swift */; };
 		EC8E3F69C21D7A982BCEF21D /* GameSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5685365C26259CD4B13AB3A7 /* GameSession.swift */; };
+		EE5A9C3B54E4E703012E2585 /* PinochleGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6174BDAE9D5EBCCCDF90A6CD /* PinochleGame.swift */; };
+		EE5C64F81566D694F494005F /* CasinoModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D950B1124F1268FBEC34ADFB /* CasinoModel.swift */; };
+		EF5ACFBF581A1B3CDA4DFCAC /* PinochleMelds.swift in Sources */ = {isa = PBXBuildFile; fileRef = F99A6D67A5FF4A46D65BAC16 /* PinochleMelds.swift */; };
+		F106A8EAFC6B94B18651596C /* Records.swift in Sources */ = {isa = PBXBuildFile; fileRef = 135332C67F40AC1DA4F7568B /* Records.swift */; };
+		F8C1D2F6DC8A77645E273A3A /* SoloWhistGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78ED063624B5776AC5803CB2 /* SoloWhistGame.swift */; };
 		FA031CE8BFEB1871ADCC481F /* HeartsRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88B21B1F736C22BF150112A /* HeartsRules.swift */; };
 /* End PBXBuildFile section */
 
@@ -99,81 +144,126 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		02129467F557B0B02DF5967B /* WhistRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhistRules.swift; sourceTree = "<group>"; };
+		028F56FAE5861EA2853530D0 /* VersionButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VersionButtons.swift; sourceTree = "<group>"; };
+		057CAB98E92A7C92E11FFC76 /* CasinoComputerPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CasinoComputerPlayer.swift; sourceTree = "<group>"; };
 		060021144ED7C3493D626662 /* TrumpTrick.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrumpTrick.swift; sourceTree = "<group>"; };
+		0D88EA53D6B5C114816535F2 /* SoloWhistComputerPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloWhistComputerPlayer.swift; sourceTree = "<group>"; };
 		0E2BF2EE57AC011AE0D76A20 /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
 		12C3BC5D878E9A407DC42229 /* SetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetsView.swift; sourceTree = "<group>"; };
 		12F2C8FABD3C4E3345B158D7 /* EuchreComputerCaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EuchreComputerCaller.swift; sourceTree = "<group>"; };
+		135332C67F40AC1DA4F7568B /* Records.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Records.swift; sourceTree = "<group>"; };
 		14F45DD8C50436768AFEDA00 /* OhHellGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OhHellGame.swift; sourceTree = "<group>"; };
 		15A4DF9038959E2EF997CF91 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		1DFA993803F1BAE6CE5DAB32 /* HandView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandView.swift; sourceTree = "<group>"; };
 		1EF57F21F84AF787807F060B /* GinRummyRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GinRummyRules.swift; sourceTree = "<group>"; };
 		1F11832C87904BB609F28CDA /* CanastaRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanastaRules.swift; sourceTree = "<group>"; };
+		20B7C095096F85747AE732D4 /* OverlappedCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlappedCards.swift; sourceTree = "<group>"; };
 		20DA31DFD309FBF6BE1755CE /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		239DBCB4402444EDBBA81FF2 /* SoloWhistModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloWhistModel.swift; sourceTree = "<group>"; };
 		2894B7629633B022F3AD5C78 /* EuchreGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EuchreGame.swift; sourceTree = "<group>"; };
 		2A997314400B01CBEB7472CF /* FiveHundredModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiveHundredModel.swift; sourceTree = "<group>"; };
+		2D99660FE561BA8F5460B6F1 /* CasinoGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CasinoGame.swift; sourceTree = "<group>"; };
 		2FEBD3898CBFF59DC3A7101B /* ResultPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultPanel.swift; sourceTree = "<group>"; };
 		30A20D99134305C0D0E6D6EA /* GinRummyModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GinRummyModel.swift; sourceTree = "<group>"; };
+		31BFC932EA7C5C069C73263F /* CasinoMoves.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CasinoMoves.swift; sourceTree = "<group>"; };
 		339D5832FABB97C0D57C9A25 /* EuchreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EuchreView.swift; sourceTree = "<group>"; };
+		347FEBC005E5EAD14D0E453B /* SoloWhistTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloWhistTests.swift; sourceTree = "<group>"; };
+		352A75AA14F08490C911C7CE /* PinochleRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinochleRules.swift; sourceTree = "<group>"; };
 		36E72DE141BA81EFBDAAE59E /* CanastaModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanastaModel.swift; sourceTree = "<group>"; };
 		37F696D6DEC5EAFAFF21A0CE /* GinRummyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GinRummyTests.swift; sourceTree = "<group>"; };
 		3A0F0598AA4F5124A08D3A8F /* CanastaSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanastaSet.swift; sourceTree = "<group>"; };
+		3A4F5D235FEDD21BAF2F56EF /* CasinoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CasinoView.swift; sourceTree = "<group>"; };
+		3B5BED6A46E0CB200C44546E /* TipStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipStoreTests.swift; sourceTree = "<group>"; };
+		4661C9E26B31DC64D1D7F22C /* PinochleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinochleView.swift; sourceTree = "<group>"; };
 		48383D574C86F941706B0AC0 /* OhHellTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OhHellTests.swift; sourceTree = "<group>"; };
 		499C6826AEDD890F96B4C0FA /* HeartsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartsModel.swift; sourceTree = "<group>"; };
 		4E48CC0390C3241211E08CE4 /* OhHellComputerPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OhHellComputerPlayer.swift; sourceTree = "<group>"; };
 		53815659F8331D8D22FB7FCF /* PilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PilesView.swift; sourceTree = "<group>"; };
+		558D2A85357021DBF39CF824 /* WhistModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhistModel.swift; sourceTree = "<group>"; };
 		56187E09859B7F657D122FFF /* HeartsGameTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartsGameTests.swift; sourceTree = "<group>"; };
 		5685365C26259CD4B13AB3A7 /* GameSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSession.swift; sourceTree = "<group>"; };
 		59E7C8A0D5206C86629BD9FD /* CanastaGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanastaGame.swift; sourceTree = "<group>"; };
+		5C08EBC4300668D0F8238C10 /* WhistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhistView.swift; sourceTree = "<group>"; };
 		5FC5356050428795DEFF0A6A /* TrumpPanels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrumpPanels.swift; sourceTree = "<group>"; };
+		6174BDAE9D5EBCCCDF90A6CD /* PinochleGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinochleGame.swift; sourceTree = "<group>"; };
 		62FC23FC51E9E6F22A025811 /* BidPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BidPanel.swift; sourceTree = "<group>"; };
 		630D8CDFCCBC7F920F7288FD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		630F31042B6C1762C6504E66 /* EuchreRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EuchreRules.swift; sourceTree = "<group>"; };
 		64BCA84B0E4403B73C58146A /* GinRummyGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GinRummyGame.swift; sourceTree = "<group>"; };
 		64D708EE39751FD0173670BA /* HeartsModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartsModelTests.swift; sourceTree = "<group>"; };
 		67A52D64C2421F2ADEC956CF /* OhHellRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OhHellRules.swift; sourceTree = "<group>"; };
+		698AAA5EE7E1AC2BEE6248D8 /* CasinoRulesPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CasinoRulesPage.swift; sourceTree = "<group>"; };
 		6AAF00A5E4755C755768EF59 /* EuchreModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EuchreModel.swift; sourceTree = "<group>"; };
 		6C3E4B73447BCA6AB57CA54C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6F036F12224A9ADB6ECBCB23 /* FiveHundredComputerBidder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiveHundredComputerBidder.swift; sourceTree = "<group>"; };
+		6F0F2E11D1BC2368C6BC04C3 /* SoloWhistRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloWhistRules.swift; sourceTree = "<group>"; };
+		72751302F18777EADBD02EF8 /* SoloWhistComputerBidder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloWhistComputerBidder.swift; sourceTree = "<group>"; };
 		770EC0CD453DEDEC7F803B32 /* OhHellModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OhHellModel.swift; sourceTree = "<group>"; };
+		78ED063624B5776AC5803CB2 /* SoloWhistGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloWhistGame.swift; sourceTree = "<group>"; };
 		7A7154D542BAA50371B58D43 /* HeartsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartsView.swift; sourceTree = "<group>"; };
+		7B508914CA2A6AB6322E42C7 /* CribbageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CribbageView.swift; sourceTree = "<group>"; };
 		7EA897D5943DB2CCB321E6AF /* CanastaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanastaView.swift; sourceTree = "<group>"; };
 		7F6F9A240827C0DCE17D7772 /* OldSaveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OldSaveTests.swift; sourceTree = "<group>"; };
 		7FE32172573E9305A7AC6CFD /* GinRummyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GinRummyView.swift; sourceTree = "<group>"; };
 		829FEB5DDCAEE4A22C61E62E /* TrumpComputerPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrumpComputerPlayer.swift; sourceTree = "<group>"; };
+		83A920027D4ACD9CCF45E9D3 /* CribbageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CribbageTests.swift; sourceTree = "<group>"; };
 		87F6F419B4B3A6381108EFF8 /* TableNewsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableNewsTests.swift; sourceTree = "<group>"; };
+		8B5EEF8551BF64A9EF5EA332 /* CribbageComputerPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CribbageComputerPlayer.swift; sourceTree = "<group>"; };
 		8D4E6BB85FD3228FFA684BB8 /* FiveHundredBid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiveHundredBid.swift; sourceTree = "<group>"; };
+		8FB43306DCF5634EE1828C0A /* Tips.storekit */ = {isa = PBXFileReference; path = Tips.storekit; sourceTree = "<group>"; };
 		91BCE51CA7E16927347CA4E7 /* CardGamesTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CardGamesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		91F6774988E94E0BD2AC994E /* CanastaSetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanastaSetsView.swift; sourceTree = "<group>"; };
+		975F3A0C8FE1F2EACE17E4FE /* CoffeeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoffeeSection.swift; sourceTree = "<group>"; };
+		9A8BF6588517F2EDBBF6F565 /* CasinoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CasinoTests.swift; sourceTree = "<group>"; };
+		9F7F3EA1141FC6B4CED17224 /* PinochleModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinochleModel.swift; sourceTree = "<group>"; };
 		A08BA048089530784DDCA6AC /* GameStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStorage.swift; sourceTree = "<group>"; };
 		A1541793498D54D28548C6C8 /* FiveHundredTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiveHundredTests.swift; sourceTree = "<group>"; };
 		A50D677D4D3A972476EC60CA /* Trick.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trick.swift; sourceTree = "<group>"; };
 		A7E7CAE561813906BDFD8FF5 /* GinRummyComputerPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GinRummyComputerPlayer.swift; sourceTree = "<group>"; };
 		AEA7495E40449CC56BD14D7B /* HeartsComputerPlayerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartsComputerPlayerTests.swift; sourceTree = "<group>"; };
+		AF2FFA57CAFC35FE25ED748E /* SoloWhistAuction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloWhistAuction.swift; sourceTree = "<group>"; };
 		AFC8671828D732B34D57E100 /* CardGamesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardGamesApp.swift; sourceTree = "<group>"; };
 		B08C4A4FECC0D06D765CCDEF /* EuchreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EuchreTests.swift; sourceTree = "<group>"; };
+		B28081FED3E0AD98EC4783FA /* WhistGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhistGame.swift; sourceTree = "<group>"; };
 		B48ADF34185DDB2DA087F346 /* CanastaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanastaTests.swift; sourceTree = "<group>"; };
 		B5CD216DB8E4866CB4B59A4C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BC37E70920612E2004F47B6F /* CribbageModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CribbageModel.swift; sourceTree = "<group>"; };
+		BD6605FC7F59660B2D008719 /* TipStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipStore.swift; sourceTree = "<group>"; };
+		C322049F3DA16F42B05C9DD6 /* SoloWhistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloWhistView.swift; sourceTree = "<group>"; };
 		C68EFBF6EB13F135FE324EEB /* HeartsGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartsGame.swift; sourceTree = "<group>"; };
 		C6947F63FAC9714CC71DDAE0 /* FiveHundredView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiveHundredView.swift; sourceTree = "<group>"; };
 		CC234DA863D318BF1A41C0DC /* Melds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Melds.swift; sourceTree = "<group>"; };
+		CE1DA649D13EA35B490C6B10 /* CribbageRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CribbageRules.swift; sourceTree = "<group>"; };
 		CE20A27C2A3000781325C830 /* CanastaMelding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanastaMelding.swift; sourceTree = "<group>"; };
 		CEAA633DA690EFED1B5426DA /* FiveHundredRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiveHundredRules.swift; sourceTree = "<group>"; };
 		D11EAB60F8CB1A7787922AEB /* HeartsComputerPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartsComputerPlayer.swift; sourceTree = "<group>"; };
+		D60120F78AFAC9E68B76537B /* PinochleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinochleTests.swift; sourceTree = "<group>"; };
+		D635ED7817C6CD77D7D1CDE7 /* WhistTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhistTests.swift; sourceTree = "<group>"; };
+		D7FDB0052A50CBC1065FFD55 /* CribbageScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CribbageScore.swift; sourceTree = "<group>"; };
+		D950B1124F1268FBEC34ADFB /* CasinoModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CasinoModel.swift; sourceTree = "<group>"; };
 		DAD8927DFFA22815BBEDF995 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
 		DBAC8B95A740634778DE90FB /* RulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesView.swift; sourceTree = "<group>"; };
 		DCCCA26C26E8ADC46B0281EF /* MeldTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeldTests.swift; sourceTree = "<group>"; };
 		DCECCBFA94081E2A0CB48AE6 /* CardGamesUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CardGamesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE6CDD2FD303FEF905E5EC65 /* CribbageGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CribbageGame.swift; sourceTree = "<group>"; };
 		DFB343A8F0743D689EF26797 /* CardGames.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CardGames.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E40B1708365FC5963283EA5F /* HandStrength.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandStrength.swift; sourceTree = "<group>"; };
 		E4D1E5D7846FDCE699C143DA /* PlayACardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayACardTests.swift; sourceTree = "<group>"; };
 		E515FC2758F81038BD056B46 /* OhHellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OhHellView.swift; sourceTree = "<group>"; };
 		E703E2D3F29661DD2778EF87 /* CanastaComputerPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanastaComputerPlayer.swift; sourceTree = "<group>"; };
+		E92A40C49B0C4BF4B422038C /* TwoPlayers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TwoPlayers.swift; sourceTree = "<group>"; };
+		EB4B6B29856752121B6C7FA6 /* ScoresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoresView.swift; sourceTree = "<group>"; };
 		F0F32B44CA4E2C142F998F51 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		F131916E4D186EA1A213F3A5 /* WhistVersions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhistVersions.swift; sourceTree = "<group>"; };
 		F4B4E2029A054A1AD9C3D2B2 /* Notice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notice.swift; sourceTree = "<group>"; };
 		F62548A3EC85B71FF4F302AF /* FiveHundredGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiveHundredGame.swift; sourceTree = "<group>"; };
+		F7D538B685D291CC62A98230 /* RecordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordTests.swift; sourceTree = "<group>"; };
 		F88B21B1F736C22BF150112A /* HeartsRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartsRules.swift; sourceTree = "<group>"; };
+		F99A6D67A5FF4A46D65BAC16 /* PinochleMelds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinochleMelds.swift; sourceTree = "<group>"; };
 		F9FD76D13BB833D71FAFA114 /* CardTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTable.swift; sourceTree = "<group>"; };
 		FB82600609BC552665D85285 /* Strain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Strain.swift; sourceTree = "<group>"; };
+		FB9A3E8E3CD1E3C6CF1605ED /* PinochleComputerPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinochleComputerPlayer.swift; sourceTree = "<group>"; };
 		FE1DF74EFEB0DFB8B98584C1 /* GameScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -200,6 +290,19 @@
 				C6947F63FAC9714CC71DDAE0 /* FiveHundredView.swift */,
 			);
 			path = FiveHundred;
+			sourceTree = "<group>";
+		};
+		29463735880B381E8E57D9E3 /* Pinochle */ = {
+			isa = PBXGroup;
+			children = (
+				FB9A3E8E3CD1E3C6CF1605ED /* PinochleComputerPlayer.swift */,
+				6174BDAE9D5EBCCCDF90A6CD /* PinochleGame.swift */,
+				F99A6D67A5FF4A46D65BAC16 /* PinochleMelds.swift */,
+				9F7F3EA1141FC6B4CED17224 /* PinochleModel.swift */,
+				352A75AA14F08490C911C7CE /* PinochleRules.swift */,
+				4661C9E26B31DC64D1D7F22C /* PinochleView.swift */,
+			);
+			path = Pinochle;
 			sourceTree = "<group>";
 		};
 		318D7AD2B1AEFEDEB4585E76 /* GinRummy */ = {
@@ -246,10 +349,40 @@
 			path = Euchre;
 			sourceTree = "<group>";
 		};
+		6639DCA23EDEDB704BC76CFC /* Whist */ = {
+			isa = PBXGroup;
+			children = (
+				AF2FFA57CAFC35FE25ED748E /* SoloWhistAuction.swift */,
+				72751302F18777EADBD02EF8 /* SoloWhistComputerBidder.swift */,
+				0D88EA53D6B5C114816535F2 /* SoloWhistComputerPlayer.swift */,
+				78ED063624B5776AC5803CB2 /* SoloWhistGame.swift */,
+				239DBCB4402444EDBBA81FF2 /* SoloWhistModel.swift */,
+				6F0F2E11D1BC2368C6BC04C3 /* SoloWhistRules.swift */,
+				C322049F3DA16F42B05C9DD6 /* SoloWhistView.swift */,
+				B28081FED3E0AD98EC4783FA /* WhistGame.swift */,
+				558D2A85357021DBF39CF824 /* WhistModel.swift */,
+				02129467F557B0B02DF5967B /* WhistRules.swift */,
+				F131916E4D186EA1A213F3A5 /* WhistVersions.swift */,
+				5C08EBC4300668D0F8238C10 /* WhistView.swift */,
+			);
+			path = Whist;
+			sourceTree = "<group>";
+		};
+		678186CD58ED8A5E90632C5F /* Tips */ = {
+			isa = PBXGroup;
+			children = (
+				975F3A0C8FE1F2EACE17E4FE /* CoffeeSection.swift */,
+				BD6605FC7F59660B2D008719 /* TipStore.swift */,
+			);
+			path = Tips;
+			sourceTree = "<group>";
+		};
 		76DBD6B0DE1906B17D7679CD /* CardGamesTests */ = {
 			isa = PBXGroup;
 			children = (
 				B48ADF34185DDB2DA087F346 /* CanastaTests.swift */,
+				9A8BF6588517F2EDBBF6F565 /* CasinoTests.swift */,
+				83A920027D4ACD9CCF45E9D3 /* CribbageTests.swift */,
 				B08C4A4FECC0D06D765CCDEF /* EuchreTests.swift */,
 				A1541793498D54D28548C6C8 /* FiveHundredTests.swift */,
 				37F696D6DEC5EAFAFF21A0CE /* GinRummyTests.swift */,
@@ -259,10 +392,28 @@
 				DCCCA26C26E8ADC46B0281EF /* MeldTests.swift */,
 				48383D574C86F941706B0AC0 /* OhHellTests.swift */,
 				7F6F9A240827C0DCE17D7772 /* OldSaveTests.swift */,
+				D60120F78AFAC9E68B76537B /* PinochleTests.swift */,
+				F7D538B685D291CC62A98230 /* RecordTests.swift */,
+				347FEBC005E5EAD14D0E453B /* SoloWhistTests.swift */,
 				87F6F419B4B3A6381108EFF8 /* TableNewsTests.swift */,
 				0E2BF2EE57AC011AE0D76A20 /* TestSupport.swift */,
+				3B5BED6A46E0CB200C44546E /* TipStoreTests.swift */,
+				D635ED7817C6CD77D7D1CDE7 /* WhistTests.swift */,
 			);
 			path = CardGamesTests;
+			sourceTree = "<group>";
+		};
+		8BBE81B9130C5B6CEDDAAEE1 /* Casino */ = {
+			isa = PBXGroup;
+			children = (
+				057CAB98E92A7C92E11FFC76 /* CasinoComputerPlayer.swift */,
+				2D99660FE561BA8F5460B6F1 /* CasinoGame.swift */,
+				D950B1124F1268FBEC34ADFB /* CasinoModel.swift */,
+				31BFC932EA7C5C069C73263F /* CasinoMoves.swift */,
+				698AAA5EE7E1AC2BEE6248D8 /* CasinoRulesPage.swift */,
+				3A4F5D235FEDD21BAF2F56EF /* CasinoView.swift */,
+			);
+			path = Casino;
 			sourceTree = "<group>";
 		};
 		9B916A68F1DB89ADD536AD70 /* CardGames */ = {
@@ -274,13 +425,19 @@
 				B5CD216DB8E4866CB4B59A4C /* ContentView.swift */,
 				630D8CDFCCBC7F920F7288FD /* Info.plist */,
 				15A4DF9038959E2EF997CF91 /* PrivacyInfo.xcprivacy */,
+				EB4B6B29856752121B6C7FA6 /* ScoresView.swift */,
 				F9E10A36E8C8A8DFDF4FAE9D /* Canasta */,
+				8BBE81B9130C5B6CEDDAAEE1 /* Casino */,
+				DE7374023BAD83FFEECA490F /* Cribbage */,
 				4BF212CBF3E32ABC781B1ACD /* Euchre */,
 				1D737A10780129F01585CB8D /* FiveHundred */,
 				318D7AD2B1AEFEDEB4585E76 /* GinRummy */,
 				446FEE5BD8F1B67FBC3B3DD7 /* Hearts */,
 				DFA57441FC5093F5F270A27A /* OhHell */,
+				29463735880B381E8E57D9E3 /* Pinochle */,
 				A684843F12946FE2B749441E /* Shared */,
+				678186CD58ED8A5E90632C5F /* Tips */,
+				6639DCA23EDEDB704BC76CFC /* Whist */,
 			);
 			path = CardGames;
 			sourceTree = "<group>";
@@ -298,7 +455,9 @@
 				1DFA993803F1BAE6CE5DAB32 /* HandView.swift */,
 				CC234DA863D318BF1A41C0DC /* Melds.swift */,
 				F4B4E2029A054A1AD9C3D2B2 /* Notice.swift */,
+				20B7C095096F85747AE732D4 /* OverlappedCards.swift */,
 				53815659F8331D8D22FB7FCF /* PilesView.swift */,
+				135332C67F40AC1DA4F7568B /* Records.swift */,
 				2FEBD3898CBFF59DC3A7101B /* ResultPanel.swift */,
 				DBAC8B95A740634778DE90FB /* RulesView.swift */,
 				12C3BC5D878E9A407DC42229 /* SetsView.swift */,
@@ -307,6 +466,8 @@
 				829FEB5DDCAEE4A22C61E62E /* TrumpComputerPlayer.swift */,
 				5FC5356050428795DEFF0A6A /* TrumpPanels.swift */,
 				060021144ED7C3493D626662 /* TrumpTrick.swift */,
+				E92A40C49B0C4BF4B422038C /* TwoPlayers.swift */,
+				028F56FAE5861EA2853530D0 /* VersionButtons.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -317,8 +478,22 @@
 				9B916A68F1DB89ADD536AD70 /* CardGames */,
 				76DBD6B0DE1906B17D7679CD /* CardGamesTests */,
 				4099D35A1A4C671C133ED382 /* CardGamesUITests */,
+				E0A6B8570CCF24EFD6167BA9 /* store */,
 				09941A09F7582100544C7ECA /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		DE7374023BAD83FFEECA490F /* Cribbage */ = {
+			isa = PBXGroup;
+			children = (
+				8B5EEF8551BF64A9EF5EA332 /* CribbageComputerPlayer.swift */,
+				DE6CDD2FD303FEF905E5EC65 /* CribbageGame.swift */,
+				BC37E70920612E2004F47B6F /* CribbageModel.swift */,
+				CE1DA649D13EA35B490C6B10 /* CribbageRules.swift */,
+				D7FDB0052A50CBC1065FFD55 /* CribbageScore.swift */,
+				7B508914CA2A6AB6322E42C7 /* CribbageView.swift */,
+			);
+			path = Cribbage;
 			sourceTree = "<group>";
 		};
 		DFA57441FC5093F5F270A27A /* OhHell */ = {
@@ -331,6 +506,14 @@
 				E515FC2758F81038BD056B46 /* OhHellView.swift */,
 			);
 			path = OhHell;
+			sourceTree = "<group>";
+		};
+		E0A6B8570CCF24EFD6167BA9 /* store */ = {
+			isa = PBXGroup;
+			children = (
+				8FB43306DCF5634EE1828C0A /* Tips.storekit */,
+			);
+			path = store;
 			sourceTree = "<group>";
 		};
 		F9E10A36E8C8A8DFDF4FAE9D /* Canasta */ = {
@@ -374,6 +557,7 @@
 			buildConfigurationList = BA50BE71BAF4661CB8E80160 /* Build configuration list for PBXNativeTarget "CardGamesTests" */;
 			buildPhases = (
 				1C294B3D56783C8AAC4773A8 /* Sources */,
+				6BE25047184ACBE164882DE0 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -460,6 +644,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6BE25047184ACBE164882DE0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B5EDC8F150A094FC13AD27DB /* Tips.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -468,6 +660,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				DC200C8254440EF70A3FC0BA /* CanastaTests.swift in Sources */,
+				521690289A3E3F7626C80B79 /* CasinoTests.swift in Sources */,
+				4D2EDC3FDC07CA0CE295C232 /* CribbageTests.swift in Sources */,
 				D9D2B3C29AAA76F6CEBE2F50 /* EuchreTests.swift in Sources */,
 				8D63EDF1DB2EB6CDC3C151D1 /* FiveHundredTests.swift in Sources */,
 				AEDBD6BAB47C303B4827D86F /* GinRummyTests.swift in Sources */,
@@ -477,8 +671,13 @@
 				280799E9923F0D49AF30721A /* MeldTests.swift in Sources */,
 				8544E8130D916D2A0B629E57 /* OhHellTests.swift in Sources */,
 				84E27C32AFA8D05EC9B141C7 /* OldSaveTests.swift in Sources */,
+				3A8C6C1F10F905E426B5285F /* PinochleTests.swift in Sources */,
+				CD3B2C7CF0DE0798CD32C42B /* RecordTests.swift in Sources */,
+				9EEA516E32B4A29D645433A2 /* SoloWhistTests.swift in Sources */,
 				DEA28D1C587194764BC48E91 /* TableNewsTests.swift in Sources */,
 				12EE667A32ECAD44D34F42FF /* TestSupport.swift in Sources */,
+				59093EA13CBF9C5D914F1400 /* TipStoreTests.swift in Sources */,
+				0904AE9014BBEF9AE596773D /* WhistTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -500,7 +699,20 @@
 				4D4AE6F2AB6FF6E4236CAC55 /* CardGamesApp.swift in Sources */,
 				6C1194E4FE55AEA7D9A9CD95 /* CardTable.swift in Sources */,
 				478D1D5E0100F243F3635A3B /* CardView.swift in Sources */,
+				62DAFAC7685A5CEB3D0451C7 /* CasinoComputerPlayer.swift in Sources */,
+				1D912B0FF9570B997AFB6F50 /* CasinoGame.swift in Sources */,
+				EE5C64F81566D694F494005F /* CasinoModel.swift in Sources */,
+				4252FBEF862DBAF06E055377 /* CasinoMoves.swift in Sources */,
+				011842FFAE9C4E02788D638B /* CasinoRulesPage.swift in Sources */,
+				16405375B61CAD721885425E /* CasinoView.swift in Sources */,
+				2F93349592D2642E29E799FF /* CoffeeSection.swift in Sources */,
 				8EDF576E94D3B210BEE81BF0 /* ContentView.swift in Sources */,
+				33A16C266EB17AAC7BDC010A /* CribbageComputerPlayer.swift in Sources */,
+				DCFB09D8708F867D59BA67C2 /* CribbageGame.swift in Sources */,
+				B7B3351307B1D736827EF3DB /* CribbageModel.swift in Sources */,
+				EC8193552B7179B4C69A3A88 /* CribbageRules.swift in Sources */,
+				C4299E222C0CDE0E22DD5BD9 /* CribbageScore.swift in Sources */,
+				DC3CC44A4C3F7448B4F45EAB /* CribbageView.swift in Sources */,
 				0516AEB2EB11827EF7724743 /* EuchreComputerCaller.swift in Sources */,
 				74144B5C197167AB380FFC28 /* EuchreGame.swift in Sources */,
 				A40721CC0891F0DD411D4164 /* EuchreModel.swift in Sources */,
@@ -534,15 +746,39 @@
 				47324A1FC55644A83DA38F0C /* OhHellModel.swift in Sources */,
 				9DA2D3BDD1CB385DA8CEA9B6 /* OhHellRules.swift in Sources */,
 				9E34E8C37ECB9B8C964BA453 /* OhHellView.swift in Sources */,
+				ADFAB66BDC6D88E647013922 /* OverlappedCards.swift in Sources */,
 				816656B4F7A376F9D5631F26 /* PilesView.swift in Sources */,
+				2E445F0FFE6CA72CA2F59DFE /* PinochleComputerPlayer.swift in Sources */,
+				EE5A9C3B54E4E703012E2585 /* PinochleGame.swift in Sources */,
+				EF5ACFBF581A1B3CDA4DFCAC /* PinochleMelds.swift in Sources */,
+				7CE84DF4E01CE68A8C02FCBA /* PinochleModel.swift in Sources */,
+				686E4D37DFB3A4BAAC91300F /* PinochleRules.swift in Sources */,
+				1A7F472499CCB5AB04AE02A5 /* PinochleView.swift in Sources */,
+				F106A8EAFC6B94B18651596C /* Records.swift in Sources */,
 				243F241D380CBBCE53AFB322 /* ResultPanel.swift in Sources */,
 				E6BAFE3CFAAC9E2892F319D1 /* RulesView.swift in Sources */,
+				6E30F993C1E0E05D81CF702D /* ScoresView.swift in Sources */,
 				8F9C8B5A156F8957698DB58C /* SetsView.swift in Sources */,
+				D292268E6ABE6A7B87CD92EF /* SoloWhistAuction.swift in Sources */,
+				6D6F26F48EADE6B76B74FC08 /* SoloWhistComputerBidder.swift in Sources */,
+				39293F855FA1A8C3070440D6 /* SoloWhistComputerPlayer.swift in Sources */,
+				F8C1D2F6DC8A77645E273A3A /* SoloWhistGame.swift in Sources */,
+				C3D62FADA134E1DC22A7FAB2 /* SoloWhistModel.swift in Sources */,
+				795DA0B99D7C75C95B5BE947 /* SoloWhistRules.swift in Sources */,
+				9461CADABF038FC1EFE26485 /* SoloWhistView.swift in Sources */,
 				7AD0373E6322B2CB03EF5115 /* Strain.swift in Sources */,
+				3A0965965FFB64C045601139 /* TipStore.swift in Sources */,
 				A45629A6BC18E64214F0AAEC /* Trick.swift in Sources */,
 				3FAE378396BA477695FF848F /* TrumpComputerPlayer.swift in Sources */,
 				0ED1A328A7374E29DC4A3C10 /* TrumpPanels.swift in Sources */,
 				DAD004E3277A975EC12467EE /* TrumpTrick.swift in Sources */,
+				A236F3979AA80FE03207F691 /* TwoPlayers.swift in Sources */,
+				0C443953DAB914F3FBD74DD4 /* VersionButtons.swift in Sources */,
+				992FFA7D7D2FA7CF0D57D0B1 /* WhistGame.swift in Sources */,
+				2135841EDA2FDCF5DD49EF09 /* WhistModel.swift in Sources */,
+				DDC75BCD1B706B572C7C5B99 /* WhistRules.swift in Sources */,
+				A8129B6E6EE790F0D172C59D /* WhistVersions.swift in Sources */,
+				B81EA2EBFE6D1B7AC1DBBBBA /* WhistView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -575,7 +811,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = CardGames/Info.plist;
@@ -600,7 +836,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = CardGames/Info.plist;

@@ -118,6 +118,9 @@ struct OhHellGame: CardGame {
 }
 
 extension OhHellGame {
+    var kind: GameKind { .ohHell }
+    var outcome: GameOutcome? { GameOutcome(winners: winners) }
+
     var isConsistent: Bool {
         let seats = 0..<Self.seatCount
         guard (1...Self.handCount).contains(handNumber), seats.contains(dealer), seats.contains(trick.leader),

@@ -207,6 +207,9 @@ struct EuchreGame: CardGame {
 }
 
 extension EuchreGame {
+    var kind: GameKind { .euchre }
+    var outcome: GameOutcome? { winningSide.map { $0 == 0 ? .won : .lost } }
+
     var isConsistent: Bool {
         let seats = 0..<Self.seatCount
         let isChoosing = [.accepting, .naming, .allPassed].contains(phase)

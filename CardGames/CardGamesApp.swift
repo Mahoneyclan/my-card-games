@@ -16,6 +16,7 @@ struct CardGamesApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView(storage: storage)
+                .task { await AppStoreTipShop.finishLateTips() }
         }
     }
 }

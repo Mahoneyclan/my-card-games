@@ -7,8 +7,8 @@ final class OhHellModel {
 
     let session: GameSession<OhHellGame>
 
-    init(storage: any GameStorage, pause: GameSession<OhHellGame>.Pause? = nil) {
-        session = GameSession(saveName: "oh-hell", storage: storage, pause: pause) {
+    init(storage: any GameStorage, records: RecordBook? = nil, pause: GameSession<OhHellGame>.Pause? = nil) {
+        session = GameSession(saveName: "oh-hell", storage: storage, records: records, pause: pause) {
             var generator = SystemRandomNumberGenerator()
             return OhHellGame(using: &generator)
         } nextStep: { game in

@@ -16,7 +16,7 @@ Each game has its own folder with the same kinds of file:
 | `<Game>View.swift` | What goes on the table |
 | `<Game>Rules.swift` | The words on the Rules page |
 
-Black Lady is a version of Hearts, chosen when you start a new game. Five Hundred and Euchre share `TrumpTrick.swift` and `TrumpComputerPlayer.swift`.
+Black Lady is a version of Hearts, chosen when you start a new game. Solo Whist has its own rules, bidding (`SoloWhistAuction.swift`) and saved game, but shares the Whist tile through `WhistVersions.swift`. Five Hundred, Euchre and both kinds of Whist share `TrumpTrick.swift` and `TrumpComputerPlayer.swift`.
 
 ## What's shared
 | File | Job |
@@ -26,14 +26,21 @@ Black Lady is a version of Hearts, chosen when you start a new game. Five Hundre
 | `Shared/HandView.swift`, `PilesView.swift`, `SetsView.swift`, `CardView.swift` | Your hand, the stock and discards, sets, and a single card |
 | `Shared/GameSession.swift` | Opens the saved game, runs turns with pauses, and saves after every move |
 | `Shared/GameStorage.swift` | One small file per game. Behind a protocol, so tests use a stand-in |
+| `Shared/Records.swift` | Counts each finished game once, and keeps wins, losses and streaks |
+| `Tips/` | The optional "Shout me a coffee" section on About. The App Store sits behind `TipShop` so it can be tested |
+| `Shared/TwoPlayers.swift` | The two seats in Cribbage, Pinochle and Casino |
+| `Shared/OverlappedCards.swift` | A row of overlapped cards, for Cribbage's count and Casino's builds |
+| `Shared/VersionButtons.swift` | Swaps between versions of a game: Hearts and Black Lady, Whist and Solo Whist |
 | `Shared/ResultPanel.swift`, `Notice.swift` | Hand and game results, and plain-language problem messages |
 
-`ContentView.swift` is the home screen and `AboutView.swift` has the version, help and privacy links.
+`ContentView.swift` is the home screen and `ScoresView.swift` shows wins and losses, and `AboutView.swift` has the version, help and privacy links.
 
 ## Saved games
-Each game saves under a permanent name: `hearts`, `gin-rummy`, `five-hundred`, `euchre`, `canasta` and `oh-hell`. These names, and the names of suits and ranks inside the files, must never change, or people would lose their games. New saved fields must be optional or have a default. `OldSaveTests.swift` checks that older saves still open.
+Each game saves under a permanent name: `hearts`, `gin-rummy`, `five-hundred`, `euchre`, `canasta`, `oh-hell`, `whist`, `solo-whist`, `cribbage`, `pinochle` and `casino`. `whist-version` remembers which kind of Whist was played last. These names, and the names of suits and ranks inside the files, must never change, or people would lose their games. New saved fields must be optional or have a default. `OldSaveTests.swift` checks that older saves still open.
+
+Wins and losses are in their own file, `records`. The names inside it come from `GameKind` and must never change either.
 
 ## Adding a game
 1. Add a folder with the files above, using the shared table and hand.
-2. Give it a new permanent save name and a tile in `ContentView.swift`.
+2. Give it a new permanent save name, a `GameKind` for its wins and losses, and a tile in `ContentView.swift`.
 3. Test its rules and scoring, then run `xcodegen generate`.

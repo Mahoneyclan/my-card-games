@@ -17,8 +17,8 @@ final class GinRummyModel {
 
     private var storedSelection = Selection()
 
-    init(storage: any GameStorage, pause: GameSession<GinRummyGame>.Pause? = nil) {
-        session = GameSession(saveName: "gin-rummy", storage: storage, pause: pause) {
+    init(storage: any GameStorage, records: RecordBook? = nil, pause: GameSession<GinRummyGame>.Pause? = nil) {
+        session = GameSession(saveName: "gin-rummy", storage: storage, records: records, pause: pause) {
             var generator = SystemRandomNumberGenerator()
             return GinRummyGame(using: &generator)
         } nextStep: { game in

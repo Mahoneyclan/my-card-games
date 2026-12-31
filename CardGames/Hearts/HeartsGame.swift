@@ -129,6 +129,9 @@ struct HeartsGame: CardGame {
 }
 
 extension HeartsGame {
+    var kind: GameKind { variant == .basic ? .hearts : .blackLady }
+    var outcome: GameOutcome? { GameOutcome(winners: winners) }
+
     var isConsistent: Bool {
         let seats = 0..<Self.seatCount
         guard hands.count == Self.seatCount, scores.count == Self.seatCount,

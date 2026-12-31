@@ -217,6 +217,9 @@ struct FiveHundredGame: CardGame {
 }
 
 extension FiveHundredGame {
+    var kind: GameKind { .fiveHundred }
+    var outcome: GameOutcome? { winningSide.map { $0 == 0 ? .won : .lost } }
+
     var isConsistent: Bool {
         let seats = 0..<Self.seatCount
         guard hands.count == Self.seatCount, tricksWon.count == Self.seatCount, voids.count == Self.seatCount,

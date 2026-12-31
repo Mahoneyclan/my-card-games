@@ -240,6 +240,9 @@ extension GinRummyGame {
         }
     }
 
+    var kind: GameKind { .ginRummy }
+    var outcome: GameOutcome? { gameWinner.map { $0 == 0 ? .won : .lost } }
+
     var isConsistent: Bool {
         let isFinished = phase == .handOver || phase == .gameOver
         guard hands.count == 2, scores.count == 2, handsWon.count == 2, pickedUp.count == 2,

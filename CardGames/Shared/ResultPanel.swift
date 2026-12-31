@@ -10,6 +10,32 @@ extension Seats {
     }
 }
 
+/// The white card with a heading, lines of scores and a button.
+struct ResultCard<Lines: View>: View {
+    let title: String
+    let buttonTitle: String
+    let action: () -> Void
+    @ViewBuilder let lines: Lines
+    @Environment(\.recordSummary) private var recordSummary
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Text(title).font(.title2.bold()).multilineTextAlignment(.center)
+            Grid(horizontalSpacing: 24, verticalSpacing: 8) { lines }
+                .lineLimit(1) // Very large text shrinks to fit instead of breaking inside a word or number.
+                .minimumScaleFactor(0.4)
+            if let recordSummary { Text(recordSummary).font(.subheadline).multilineTextAlignment(.center) }
+            Button(buttonTitle, action: action)
+                .buttonStyle(.borderedProminent)
+                .foregroundStyle(.white)
+                .controlSize(.large)
+        }
+        .padding()
+        .background(.background, in: .rect(cornerRadius: 16))
+        .foregroundStyle(Color.primary) // Not `.primary`: that would inherit the table's white.
+    }
+}
+
 struct ResultPanel: View {
     struct Row: Identifiable {
         let id: Int
@@ -25,34 +51,52 @@ struct ResultPanel: View {
     let action: () -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
-            Text(title).font(.title2.bold()).multilineTextAlignment(.center)
-            Grid(horizontalSpacing: 24, verticalSpacing: 8) {
-                GridRow {
-                    Text(nameHeading).gridColumnAlignment(.leading)
-                    Text("This hand").gridColumnAlignment(.trailing)
-                    Text("Total").gridColumnAlignment(.trailing)
-                }
-                .font(.subheadline.bold())
-                ForEach(rows) { row in
-                    GridRow {
-                        Text(row.name)
-                        Text(row.thisHand, format: .number.sign(strategy: .always()))
-                        Text("\(row.total)").bold()
-                    }
-                    .monospacedDigit()
-                    .accessibilityElement(children: .combine)
-                }
+        ResultCard(title: title, buttonTitle: buttonTitle, action: action) {
+            GridRow {
+                Text(nameHeading).gridColumnAlignment(.leading)
+                Text("This hand").gridColumnAlignment(.trailing)
+                Text("Total").gridColumnAlignment(.trailing)
             }
-            .lineLimit(1) // Very large text shrinks to fit instead of breaking inside a word or number.
-            .minimumScaleFactor(0.4)
-            Button(buttonTitle, action: action)
-                .buttonStyle(.borderedProminent)
-                .foregroundStyle(.white)
-                .controlSize(.large)
+            .font(.subheadline.bold())
+            ForEach(rows) { row in
+                GridRow {
+                    Text(row.name)
+                    Text(row.thisHand, format: .number.sign(strategy: .always()))
+                    Text("\(row.total)").bold()
+                }
+                .monospacedDigit()
+                .accessibilityElement(children: .combine)
+            }
         }
-        .padding()
-        .background(.background, in: .rect(cornerRadius: 16))
-        .foregroundStyle(Color.primary) // Not `.primary`: that would inherit the table's white.
+    }
+}
+
+/// The heading of a score sheet with a column each for you and Ann.
+struct TwoPlayerHeading: View {
+    var body: some View {
+        GridRow {
+            Text("Points").gridColumnAlignment(.leading)
+            ForEach(TwoPlayers.names, id: \.self) { Text($0).gridColumnAlignment(.trailing) }
+        }
+        .font(.subheadline.bold())
+        .accessibilityHidden(true) // Each line says whose points they are.
+    }
+}
+
+/// One line of that score sheet: a reason, and what each player scored for it.
+struct TwoPlayerLine: View {
+    let name: String
+    let values: [Int]
+    var isTotal = false
+
+    var body: some View {
+        GridRow {
+            Text(name).lineLimit(2)
+            ForEach(values.indices, id: \.self) { Text("\(values[$0])") }
+        }
+        .fontWeight(isTotal ? .bold : .regular)
+        .monospacedDigit()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(name). " + values.indices.map { "\(TwoPlayers.names[$0]): \(values[$0])" }.joined(separator: ", "))
     }
 }

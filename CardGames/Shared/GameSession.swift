@@ -5,6 +5,10 @@ import Observation
 protocol CardGame: Codable, Equatable, Sendable {
     /// Checks a loaded game makes sense, so a damaged save can't crash the app.
     var isConsistent: Bool { get }
+    /// Which record a finished game counts towards.
+    var kind: GameKind { get }
+    /// How it went for the person in seat 0. Nil until the whole game is over.
+    var outcome: GameOutcome? { get }
 }
 
 /// Something that happens by itself after a pause, such as a computer player's turn.
@@ -21,6 +25,8 @@ final class GameSession<Game: CardGame> {
     var notice: Notice?
     /// Goes up with each new game, so a screen can tell its choices belong to an old one.
     private(set) var newGames = 0
+    /// Nil in tests and previews that don't need wins and losses.
+    @ObservationIgnored let records: RecordBook?
 
     /// Permanent: it's the saved game's file name.
     @ObservationIgnored private let saveName: String
@@ -30,13 +36,16 @@ final class GameSession<Game: CardGame> {
     @ObservationIgnored private let nextStep: (Game) -> AutomaticStep<Game>?
     @ObservationIgnored private var hasStarted = false
     @ObservationIgnored private var hasReportedSaveProblem = false
+    /// A game that has just finished and isn't in the records yet.
+    @ObservationIgnored private var finished: (kind: GameKind, outcome: GameOutcome)?
     @ObservationIgnored private var runner: Task<Void, Never>?
 
     /// `nextStep` returns nil when the game is waiting for the person.
-    init(saveName: String, storage: any GameStorage, pause: Pause? = nil,
+    init(saveName: String, storage: any GameStorage, records: RecordBook? = nil, pause: Pause? = nil,
          deal: @escaping () -> Game, nextStep: @escaping (Game) -> AutomaticStep<Game>?) {
         self.saveName = saveName
         self.storage = storage
+        self.records = records
         self.pause = pause ?? { try? await Task.sleep(for: $0) } // Only fails if cancelled; it never is.
         self.deal = deal
         self.nextStep = nextStep
@@ -85,6 +94,8 @@ final class GameSession<Game: CardGame> {
         guard var changed = game else { return }
         do {
             try move(&changed)
+            // Counted only at the moment it ends, so opening a finished game again never counts it twice.
+            if game?.outcome == nil, let outcome = changed.outcome { finished = (changed.kind, outcome) }
             game = changed
         } catch {
             notice = Notice(message: "That move couldn't be made.", details: String(describing: error))
@@ -97,6 +108,7 @@ final class GameSession<Game: CardGame> {
         runner = Task {
             while let current = game {
                 await save(current)
+                await countFinishedGame()
                 guard game == current else { continue } // Changed while saving: save the newer game.
                 guard let step = nextStep(current) else { break }
                 await pause(step.wait)
@@ -106,6 +118,12 @@ final class GameSession<Game: CardGame> {
             }
             runner = nil
         }
+    }
+
+    private func countFinishedGame() async {
+        guard let (kind, outcome) = finished else { return }
+        finished = nil
+        await records?.count(outcome, for: kind)
     }
 
     private func save(_ game: Game) async {

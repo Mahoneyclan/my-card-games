@@ -22,6 +22,7 @@ struct GameScreen<Game: CardGame, Table: View>: View {
         Group {
             if let game = session.game {
                 table(game, $session.notice)
+                    .environment(\.recordSummary, game.outcome == nil ? nil : session.records?.record(for: game.kind).fullSummary)
             } else {
                 ProgressView("Opening your game…")
             }
@@ -47,6 +48,11 @@ struct GameScreen<Game: CardGame, Table: View>: View {
         }
         .task { await session.start() }
     }
+}
+
+extension EnvironmentValues {
+    /// Wins so far, shown with the result once a whole game is over.
+    @Entry var recordSummary: String?
 }
 
 /// Buttons that sit on the green table.

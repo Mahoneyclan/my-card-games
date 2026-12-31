@@ -17,8 +17,8 @@ final class CanastaModel {
 
     private var storedSelection = Selection()
 
-    init(storage: any GameStorage, pause: GameSession<CanastaGame>.Pause? = nil) {
-        session = GameSession(saveName: "canasta", storage: storage, pause: pause) {
+    init(storage: any GameStorage, records: RecordBook? = nil, pause: GameSession<CanastaGame>.Pause? = nil) {
+        session = GameSession(saveName: "canasta", storage: storage, records: records, pause: pause) {
             var generator = SystemRandomNumberGenerator()
             return CanastaGame(using: &generator)
         } nextStep: { game in

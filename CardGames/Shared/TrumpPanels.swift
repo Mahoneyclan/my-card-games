@@ -50,7 +50,7 @@ extension TrumpTrick {
     /// What to tell the person when it's their turn.
     func prompt(legalCards: [Card]) -> String {
         guard let suit = ledSuit else { return "Your turn: lead any card" }
-        let canFollow = legalCards.contains { strain.suit(of: $0) == suit }
+        let canFollow = legalCards.contains { self.suit(of: $0) == suit }
         return canFollow ? "Your turn: follow \(suit.name)" : "Your turn: no \(suit.name), play any card"
     }
 }

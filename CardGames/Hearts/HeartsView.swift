@@ -15,6 +15,7 @@ struct HeartsView: View {
             CardTable(status: status(game), seats: seats(game),
                       isPlaying: game.phase == .playing || game.phase == .trickComplete, notice: notice) {
                 bottom(game)
+                VersionChoice(game: game, start: model.newGame) // Below your cards, so they never move.
             }
         }
     }
@@ -75,6 +76,35 @@ struct HeartsView: View {
         let taken = game.variant == .basic ? "every heart" : "every heart and the queen of spades"
         return "\(Self.names[sweeper]) took \(taken)! Everyone else scores \(game.variant.pointsPerHand)."
     }
+}
+
+/// Hearts and Black Lady side by side, with the one being played marked. Swaps at once if you haven't played a card
+/// yet; otherwise it checks first, because the game would be lost.
+private struct VersionChoice: View {
+    let game: HeartsGame
+    let start: (HeartsVariant) -> Void
+    @State private var asked: HeartsVariant?
+
+    var body: some View {
+        VersionButtons(versions: HeartsVariant.allCases, chosen: game.variant, title: \.title,
+                       note: game.variant == .basic ? "In Black Lady the queen of spades costs 13" : "The queen of spades costs 13",
+                       hint: "Starts a new game", choose: choose)
+        .confirmationDialog("Start a new game?", isPresented: Binding { asked != nil } set: { if !$0 { asked = nil } },
+                            titleVisibility: .visible, presenting: asked) { variant in
+            Button("Play \(variant.title)", role: .destructive) { start(variant) }
+        } message: { _ in
+            Text("This game and its scores will be lost.")
+        }
+    }
+
+    private func choose(_ variant: HeartsVariant) {
+        if game.isUntouched(by: HeartsModel.person) || game.phase == .gameOver { start(variant) } else { asked = variant }
+    }
+}
+
+extension HeartsGame {
+    /// True until this player plays their first card of the game.
+    func isUntouched(by seat: Int) -> Bool { handNumber == 1 && phase == .playing && hands[seat].count == Card.deck.count / Trick.seatCount }
 }
 
 extension HeartsVariant {

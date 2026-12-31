@@ -206,6 +206,9 @@ extension CanastaGame {
         return (sets[side].reduce(0) { $0 + $1.cards.canastaPoints }, Self.openingMinimum(score: scores[side]))
     }
 
+    var kind: GameKind { .canasta }
+    var outcome: GameOutcome? { winningSide.map { $0 == 0 ? .won : .lost } }
+
     var isConsistent: Bool {
         let isFinished = phase == .handOver || phase == .gameOver
         guard hands.count == 4, sets.count == 2, redThrees.count == 2, hasOpened.count == 2, hasLaid.count == 4,

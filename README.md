@@ -2,13 +2,14 @@
 
 ## About the app
 
-My Card Games is a free app for iPhone and iPad with a handful of classic card games to play against the computer.
+My Card Games is a free app for iPhone and iPad with ten classic card games to play against the computer.
 
-- Six games so far: Hearts (with its Black Lady version), Gin Rummy, Five Hundred, Euchre, Canasta and Oh Hell.
+- Ten games: Hearts (with its Black Lady version), Gin Rummy, Five Hundred, Euchre, Canasta, Oh Hell, Whist (with Solo Whist), Cribbage, Pinochle and Casino.
 - Every game uses the same table, cards and buttons, so once you know one you can find your way around the rest.
 - Each game has a Rules page that explains how to play and score.
 - The computer players only know what a person in their seat could see. They play sensibly, but they're not experts.
-- No ads, no account, no betting and no internet needed. Your games are saved as you play.
+- No ads, no account, no betting and no internet needed. Your games are saved as you play, and the app keeps count of your wins and losses.
+- It's free. If you enjoy it, you can shout me a coffee from the bottom of the About page. It's completely optional and the app works the same either way.
 
 ## Get help
 
@@ -25,7 +26,7 @@ If you're reporting a problem, please include:
 
 ## Privacy
 
-The app collects nothing and doesn't use the internet. See the [privacy policy](PRIVACY.md).
+The app collects nothing. It only goes online to ask Apple about the optional tips. See the [privacy policy](PRIVACY.md).
 
 ---
 
@@ -41,6 +42,8 @@ You need Xcode 27 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 xcodegen generate        # after adding or removing files; project.yml is the source of truth
 open CardGames.xcodeproj
 ```
+
+Running from Xcode uses `store/Tips.storekit`, so the optional tips can be tried without real money.
 
 Set your own signing team in `project.yml` (`DEVELOPMENT_TEAM`) before installing it on a device.
 

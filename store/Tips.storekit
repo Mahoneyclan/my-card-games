@@ -1,0 +1,62 @@
+{
+  "identifier": "4D5A7C11",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6854346401",
+      "localizations": [
+        {
+          "description": "A small thank-you. Unlocks nothing.",
+          "displayName": "Small coffee",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "com.mahoney.mycardgames.tip.small",
+      "referenceName": "Tip small",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6854346402",
+      "localizations": [
+        {
+          "description": "A bigger thank-you. Unlocks nothing.",
+          "displayName": "Large coffee",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "com.mahoney.mycardgames.tip.medium",
+      "referenceName": "Tip medium",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "6854346403",
+      "localizations": [
+        {
+          "description": "A generous thank-you. Unlocks nothing.",
+          "displayName": "Coffee and cake",
+          "locale": "en_AU"
+        }
+      ],
+      "productID": "com.mahoney.mycardgames.tip.large",
+      "referenceName": "Tip large",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_AU",
+    "_storefront": "AUS",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

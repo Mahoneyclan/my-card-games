@@ -79,4 +79,14 @@ struct HeartsModelTests {
         try Data("not a game".utf8).write(to: folder.appending(path: "a.json"))
         await #expect(throws: DecodingError.self) { try await storage.load([Int].self, name: "a") }
     }
+
+    /// Changing version asks first once there's something to lose.
+    @Test func aGameIsUntouchedUntilYouPlayACard() async throws {
+        let model = HeartsModel(storage: FakeStorage(), pause: { _ in })
+        await model.session.start()
+        await model.session.settle()
+        #expect(model.game?.isUntouched(by: HeartsModel.person) == true)
+        model.play(try #require(model.playableCards.first))
+        #expect(model.game?.isUntouched(by: HeartsModel.person) == false)
+    }
 }

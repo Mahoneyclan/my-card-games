@@ -7,9 +7,9 @@ final class HeartsModel {
 
     let session: GameSession<HeartsGame>
 
-    init(storage: any GameStorage, pause: GameSession<HeartsGame>.Pause? = nil) {
+    init(storage: any GameStorage, records: RecordBook? = nil, pause: GameSession<HeartsGame>.Pause? = nil) {
         // The version is part of the saved game, so the last one played is the one that opens.
-        session = GameSession(saveName: "hearts", storage: storage, pause: pause) {
+        session = GameSession(saveName: "hearts", storage: storage, records: records, pause: pause) {
             Self.deal(.basic)
         } nextStep: { game in
             if game.phase == .trickComplete {
